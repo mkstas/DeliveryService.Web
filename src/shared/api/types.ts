@@ -100,6 +100,13 @@ export type Dish = {
   ingredients: DishIngredient[];
 };
 
+export type DishFilters = {
+  minPrice?: number;
+  maxPrice?: number;
+  categoryId?: string;
+  restaurantIds: string[];
+};
+
 export type CartItem = {
   id: string;
   dishId: string;

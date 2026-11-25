@@ -1,3 +1,5 @@
+import { HomeScreen } from '@/screens/store-home';
+
 export default function StorePage() {
-  return <div>Store</div>;
+  return <HomeScreen />;
 }

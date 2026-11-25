@@ -1,15 +1,16 @@
 import * as React from 'react';
+import { cn } from 'cn';
 import { SearchIcon } from 'lucide-react';
 import { Input } from './input';
 
-type SearchInputProps = Omit<React.ComponentProps<typeof Input>, 'type' | 'className'>;
+type SearchInputProps = Omit<React.ComponentProps<typeof Input>, 'type'>;
 
 /**
  * Text input with a leading search icon and no native clear ("×") button.
  */
-function SearchInput(props: SearchInputProps) {
+function SearchInput({ className, ...props }: SearchInputProps) {
   return (
-    <div className='relative w-full sm:max-w-xs'>
+    <div className={cn('relative w-full', className ?? 'sm:max-w-xs')}>
       <SearchIcon className='pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground' />
       <Input
         type='search'

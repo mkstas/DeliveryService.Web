@@ -12,9 +12,11 @@ export class HttpError extends Error {
   }
 }
 
+type QueryValue = string | number | boolean | readonly (string | number)[] | undefined;
+
 type HttpOptions = Omit<RequestInit, 'body'> & {
   body?: unknown;
-  query?: Record<string, string | number | boolean | undefined>;
+  query?: Record<string, QueryValue>;
 };
 
 const readErrorMessage = async (res: Response): Promise<string | undefined> => {
@@ -43,7 +45,11 @@ export const http = async <T>(path: string, options: HttpOptions = {}): Promise<
 
   if (query) {
     for (const [key, value] of Object.entries(query)) {
-      if (value !== undefined) {
+      if (Array.isArray(value)) {
+        for (const item of value) {
+          url.searchParams.append(key, String(item));
+        }
+      } else if (value !== undefined) {
         url.searchParams.set(key, String(value));
       }
     }
