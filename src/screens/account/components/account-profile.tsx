@@ -2,7 +2,8 @@
 
 import { useLogout, useUserMe } from '@/screens/auth';
 import { HttpError } from '@/shared/api';
-import { getUserImageUrl } from '@/shared/config';
+import { getUserImageUrl, ROUTES } from '@/shared/config';
+import { dashboardAccessRule, systemAccessRule } from '@/shared/lib/auth/route-guard';
 import {
   Avatar,
   AvatarFallback,
@@ -16,7 +17,16 @@ import {
 } from '@/shared/ui';
 import { ChangeEvent, FC, useState } from 'react';
 import { cn } from 'cn';
-import { CameraIcon, CircleAlertIcon, LoaderCircleIcon, LogOutIcon, UserIcon } from 'lucide-react';
+import {
+  CameraIcon,
+  CircleAlertIcon,
+  LayoutDashboardIcon,
+  LoaderCircleIcon,
+  LogOutIcon,
+  MonitorCogIcon,
+  UserIcon,
+} from 'lucide-react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useUploadUserImage } from '../hooks/mutations';
 
@@ -72,6 +82,9 @@ export const AccountProfile: FC = () => {
   }
 
   const handleLogout = () => logout.mutate();
+
+  const canOpenDashboard = dashboardAccessRule.allow(user.roles);
+  const canOpenSystem = systemAccessRule.allow(user.roles);
 
   const handleAvatarChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -139,6 +152,24 @@ export const AccountProfile: FC = () => {
             <span>Выйти</span>
           </Button>
         </div>
+
+        {canOpenDashboard && (
+          <Link
+            href={ROUTES.DASHBOARD}
+            className={cn(buttonVariants({ variant: 'default', size: 'default' }), 'w-full')}
+          >
+            <LayoutDashboardIcon />
+            <span>Мой Ресторан</span>
+          </Link>
+        )}
+
+        {canOpenSystem && (
+          <Link href={ROUTES.SYSTEM} className={cn(buttonVariants({ variant: 'default', size: 'default' }), 'w-full')}>
+            <MonitorCogIcon />
+            <span>Система</span>
+          </Link>
+        )}
+
         {avatarError && <p className='text-sm text-destructive'>{avatarError}</p>}
       </CardAction>
     </div>
