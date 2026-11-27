@@ -3,6 +3,7 @@
 import { useCategories } from '@/screens/categories';
 import { useDish } from '@/screens/dishes';
 import { useRestaurants } from '@/screens/restaurants';
+import { AddToCart } from '@/screens/cart';
 import { getDishImageUrl, ROUTES } from '@/shared/config';
 import { Badge, Dialog, DialogContent, DialogDescription, DialogTitle, Separator, Skeleton } from '@/shared/ui';
 import { ImageIcon } from 'lucide-react';
@@ -89,6 +90,8 @@ export const DishModal = ({ dishId, closeBehavior = 'push' }: DishModalProps) =>
               </div>
 
               <div className='text-2xl font-semibold'>{dish.price.toLocaleString('ru-RU')} руб.</div>
+
+              <AddToCart dishId={dish.id} dishName={dish.name} />
 
               <div className='flex flex-wrap gap-1.5'>
                 {restaurantName && <Badge variant='secondary'>{restaurantName}</Badge>}

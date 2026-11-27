@@ -1,6 +1,7 @@
 export const ROUTES = {
   STORE: '/',
   DISH: (dishId: string) => `/dish/${dishId}`,
+  CHECKOUT: '/checkout',
   ACCOUNT: '/account',
   LOGIN: '/auth',
   REGISTER: '/auth/register',

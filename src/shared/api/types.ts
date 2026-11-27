@@ -110,6 +110,11 @@ export type DishFilters = {
 export type CartItem = {
   id: string;
   dishId: string;
+  dishName: string;
+  dishPrice: number;
+  dishImageUrl: string | null;
+  restaurantId: string;
+  restaurantName: string;
   quantity: number;
 };
 

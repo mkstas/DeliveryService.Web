@@ -136,7 +136,6 @@ export const HomeScreen = () => {
                 ))}
               </div>
             )}
-            {!hasNextPage && <p className='py-2 text-center text-xs text-muted-foreground'>Все блюда загружены</p>}
           </div>
         )}
       </section>

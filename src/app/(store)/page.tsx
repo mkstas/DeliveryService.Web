@@ -1,5 +1,9 @@
 import { HomeScreen } from '@/screens/store-home';
 
 export default function StorePage() {
-  return <HomeScreen />;
+  return (
+    <div className='container mx-auto'>
+      <HomeScreen />
+    </div>
+  );
 }

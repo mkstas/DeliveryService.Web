@@ -1,11 +1,15 @@
 import { ROUTES } from '@/shared/config';
-import { FC } from 'react';
+import { FC, type ReactNode } from 'react';
 import { SnailIcon } from 'lucide-react';
 import Link from 'next/link';
 import { HaderAuthActions } from './header-auth-actions';
 import { HeaderSearch } from './header-search';
 
-export const StoreHeader: FC = () => {
+type StoreHeaderProps = {
+  cart?: ReactNode;
+};
+
+export const StoreHeader: FC<StoreHeaderProps> = ({ cart }) => {
   return (
     <header className='border-b bg-background py-4'>
       <div className='container mx-auto flex items-center justify-between gap-4 px-2'>
@@ -18,7 +22,8 @@ export const StoreHeader: FC = () => {
         <div className='flex flex-1 justify-center px-4'>
           <HeaderSearch />
         </div>
-        <div className='flex shrink-0 items-center'>
+        <div className='flex shrink-0 items-center gap-2'>
+          {cart}
           <HaderAuthActions />
         </div>
       </div>
