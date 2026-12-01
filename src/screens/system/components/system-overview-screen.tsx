@@ -9,7 +9,7 @@ import { useRoles } from '@/screens/roles';
 import { useSpecifications } from '@/screens/specifications';
 import { useUsers } from '@/screens/users';
 import { ROUTES } from '@/shared/config';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton } from '@/shared/ui';
+import { Card, CardContent, CardHeader, CardTitle, Skeleton } from '@/shared/ui';
 import { type FC } from 'react';
 import {
   ClipboardListIcon,

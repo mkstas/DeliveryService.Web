@@ -9,7 +9,7 @@ type PermissionsDialogProps = {
 };
 
 export const PermissionsDialog: FC<PermissionsDialogProps> = ({ role }) => {
-  const { data: permissions } = usePermissions();
+  const { data: permissions, isLoading } = usePermissions();
   const togglePermission = useToggleRolePermission();
   const assignedPermissionIds = new Set(role.permissions.map(permission => permission.id));
 
@@ -24,6 +24,7 @@ export const PermissionsDialog: FC<PermissionsDialogProps> = ({ role }) => {
       title='Разрешения роли'
       description={role.name}
       contentClassName='sm:max-w-2xl w-full h-96 overflow-y-auto'
+      isLoading={isLoading}
       isPending={togglePermission.isPending}
       isError={togglePermission.isError}
       errorMessage='Не удалось изменить разрешение, попробуйте снова'

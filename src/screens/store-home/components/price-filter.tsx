@@ -23,10 +23,10 @@ export const PriceFilter = ({ bounds, value, onChange }: PriceFilterProps) => {
           <Skeleton className='h-3 w-24' />
         )}
       </div>
-      {current ? (
+      {bounds && current ? (
         <RangeSlider
-          min={bounds?.[0] ?? current[0]}
-          max={bounds?.[1] ?? current[1]}
+          min={bounds[0]}
+          max={bounds[1]}
           step={10}
           value={current}
           onValueChange={onChange}
@@ -34,7 +34,7 @@ export const PriceFilter = ({ bounds, value, onChange }: PriceFilterProps) => {
           toLabel='Максимальная цена'
         />
       ) : (
-        <Skeleton className='h-5 w-full rounded-full' />
+        <Skeleton className='h-5 w-full' />
       )}
     </div>
   );

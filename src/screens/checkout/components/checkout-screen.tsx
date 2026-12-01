@@ -146,9 +146,12 @@ export const CheckoutScreen = () => {
 
   if (isLoadingUser || isLoading) {
     return (
-      <div className='flex w-full flex-col gap-4'>
-        <Skeleton className='h-32 w-full rounded-xl' />
-        <Skeleton className='h-64 w-full rounded-xl' />
+      <div className='flex w-full flex-col gap-6'>
+        <Skeleton className='h-28 w-full rounded-xl' />
+        <div className='grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]'>
+          <Skeleton className='h-[30rem] w-full rounded-xl' />
+          <Skeleton className='h-[22rem] w-full rounded-xl' />
+        </div>
       </div>
     );
   }

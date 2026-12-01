@@ -33,7 +33,7 @@ const getPriceBounds = (dishes: Dish[] | null | undefined): [number, number] | n
 };
 
 export const HomeScreen = () => {
-  const { data: allDishes, isLoading: isLoadingDishes } = useDishes();
+  const { data: allDishes } = useDishes();
   const { data: restaurants, isLoading: isLoadingRestaurants } = useRestaurants();
   const { data: categories, isLoading: isLoadingCategories } = useCategories();
 

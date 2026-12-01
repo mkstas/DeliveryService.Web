@@ -31,11 +31,38 @@ export const AccountOrders: FC = () => {
 
   if (isLoading) {
     return (
-      <div className='flex flex-col gap-2'>
-        <Skeleton className='h-10 w-full' />
-        <Skeleton className='h-10 w-full' />
-        <Skeleton className='h-10 w-full' />
-      </div>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Заказ</TableHead>
+            <TableHead>Дата</TableHead>
+            <TableHead>Статус</TableHead>
+            <TableHead className='text-right'>Сумма</TableHead>
+            <TableHead />
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {Array.from({ length: 3 }, (_, index) => (
+            <TableRow key={index}>
+              <TableCell>
+                <Skeleton className='h-4 w-16' />
+              </TableCell>
+              <TableCell>
+                <Skeleton className='h-4 w-40' />
+              </TableCell>
+              <TableCell>
+                <Skeleton className='h-5 w-20 rounded-4xl' />
+              </TableCell>
+              <TableCell>
+                <Skeleton className='ml-auto h-4 w-20' />
+              </TableCell>
+              <TableCell>
+                <Skeleton className='ml-auto h-7 w-24' />
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     );
   }
 

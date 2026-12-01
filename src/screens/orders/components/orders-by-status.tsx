@@ -2,7 +2,7 @@
 
 import { type EntityColumn, EntityTable } from '@/features/crud';
 import type { Order } from '@/shared/api';
-import { TableSkeleton } from '@/shared/ui';
+import { Skeleton, TableSkeleton } from '@/shared/ui';
 import { type FC } from 'react';
 import { orderStatusOptions } from '../statuses';
 import { OrderStatusBadge } from './order-details-dialog';
@@ -50,7 +50,15 @@ export const OrdersByStatus: FC<OrdersByStatusProps> = ({
   emptyMessage = 'Заказы не найдены',
 }) => {
   if (isLoading) {
-    return <TableSkeleton columns={columns.length} />;
+    return (
+      <div className='flex flex-col gap-6'>
+        <div className='flex items-center gap-2'>
+          <Skeleton className='h-5 w-20 rounded-4xl' />
+          <Skeleton className='h-3 w-4' />
+        </div>
+        <TableSkeleton columns={columns.length} />
+      </div>
+    );
   }
 
   const groups = buildGroups(orders ?? []);

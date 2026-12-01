@@ -11,6 +11,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Skeleton,
 } from '@/shared/ui';
 import { type FC } from 'react';
 import { orderStatusLabels } from '../statuses';
@@ -39,7 +40,23 @@ export const OrderStatusBadge: FC<{ status: string }> = ({ status }) => (
 );
 
 export const OrderDishList: FC<{ details: Order['details'] }> = ({ details }) => {
-  const { data: dishes } = useDishes();
+  const { data: dishes, isLoading } = useDishes();
+
+  if (isLoading) {
+    return (
+      <div className='flex flex-col gap-2'>
+        {Array.from({ length: 2 }, (_, index) => (
+          <div key={index} className='flex items-start justify-between gap-3'>
+            <div className='flex min-w-0 flex-1 flex-col gap-1.5'>
+              <Skeleton className='h-4 w-1/2' />
+              <Skeleton className='h-3 w-24' />
+            </div>
+            <Skeleton className='h-4 w-8' />
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   if (!details?.length) {
     return <p className='text-sm text-muted-foreground'>Состав заказа недоступен</p>;

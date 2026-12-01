@@ -1,7 +1,7 @@
 'use client';
 
 import { FormDialog } from '@/features/form';
-import { CheckboxList } from '@/shared/ui';
+import { CheckboxList, Skeleton } from '@/shared/ui';
 import { type ReactNode } from 'react';
 import { ChevronDownIcon } from 'lucide-react';
 
@@ -16,6 +16,7 @@ type AssignmentDialogProps<T> = {
   description?: ReactNode;
   cols?: number;
   contentClassName?: string;
+  isLoading?: boolean;
   isPending?: boolean;
   isError?: boolean;
   errorMessage: string;
@@ -33,6 +34,7 @@ export function AssignmentDialog<T>({
   description,
   cols = 2,
   contentClassName = 'sm:max-w-2xl w-full',
+  isLoading,
   isPending,
   isError,
   errorMessage,
@@ -46,16 +48,27 @@ export function AssignmentDialog<T>({
       contentClassName={contentClassName}
     >
       <>
-        <CheckboxList
-          items={items}
-          idPrefix={idPrefix}
-          getId={getId}
-          getLabel={getLabel}
-          selectedIds={selectedIds}
-          disabled={isPending}
-          onToggle={onToggle}
-          className={`grid gap-2 sm:grid-cols-${cols}`}
-        />
+        {isLoading ? (
+          <div className={`grid gap-2 sm:grid-cols-${cols}`}>
+            {Array.from({ length: 6 }, (_, index) => (
+              <div key={index} className='flex items-start gap-2'>
+                <Skeleton className='mt-0.5 size-4 shrink-0 rounded-[4px]' />
+                <Skeleton className='h-4 w-2/3' />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <CheckboxList
+            items={items}
+            idPrefix={idPrefix}
+            getId={getId}
+            getLabel={getLabel}
+            selectedIds={selectedIds}
+            disabled={isPending}
+            onToggle={onToggle}
+            className={`grid gap-2 sm:grid-cols-${cols}`}
+          />
+        )}
         {isError && <p className='text-sm text-destructive'>{errorMessage}</p>}
       </>
     </FormDialog>

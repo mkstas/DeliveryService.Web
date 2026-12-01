@@ -49,12 +49,12 @@ export const dashboardMenuGroups: MenuGroup[] = [
 ];
 
 export const DashboardSidebar: FC = () => {
-  const { data: restaurant } = useMyRestaurant();
+  const { data: restaurant, isLoading } = useMyRestaurant();
 
   return (
     <Sidebar collapsible='icon' variant='inset'>
       <SidebarHeader>
-        <SidebarOrgMenu title={restaurant?.name ?? 'Заведение'} />
+        <SidebarOrgMenu title={restaurant?.name ?? 'Заведение'} isLoading={isLoading} />
       </SidebarHeader>
       <SidebarContent>
         {dashboardMenuGroups.map(group => (

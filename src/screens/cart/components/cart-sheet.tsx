@@ -57,7 +57,11 @@ export const CartSheet = () => {
         title='Корзина'
       >
         <ShoppingCartIcon />
-        <span className='tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
+        {isLoadingUser || isLoading ? (
+          <Skeleton className='h-3 w-12' />
+        ) : (
+          <span className='tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
+        )}
       </SheetTrigger>
 
       <SheetContent side='right' className='w-full gap-0 sm:max-w-md'>
@@ -74,7 +78,23 @@ export const CartSheet = () => {
 
         <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4'>
           {isLoadingUser || (isAuthenticated && isLoading) ? (
-            Array.from({ length: 2 }, (_, index) => <Skeleton key={index} className='h-24 w-full rounded-xl' />)
+            Array.from({ length: 2 }, (_, index) => (
+              <div key={index} className='flex items-start gap-3 rounded-xl border p-3'>
+                <Skeleton className='size-20 shrink-0 rounded-lg' />
+                <div className='flex min-w-0 flex-1 flex-col gap-2'>
+                  <div className='flex items-start justify-between gap-2'>
+                    <Skeleton className='h-4 w-2/3' />
+                    <Skeleton className='h-4 w-16' />
+                  </div>
+                  <Skeleton className='h-3 w-24' />
+                  <Skeleton className='h-3 w-20' />
+                  <div className='mt-1 flex items-center justify-between gap-2'>
+                    <Skeleton className='h-7 w-24 rounded-full' />
+                    <Skeleton className='size-6 rounded-full' />
+                  </div>
+                </div>
+              </div>
+            ))
           ) : !isAuthenticated ? (
             <EmptyState
               icon={<LogInIcon className='size-6' />}
@@ -119,7 +139,13 @@ export const CartSheet = () => {
             <div className='flex flex-col'>
               <span className='text-xs text-muted-foreground'>Итого</span>
             </div>
-            <span className='text-xl font-bold tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
+            <span className='text-xl font-bold tabular-nums'>
+              {isLoadingUser || isLoading ? (
+                <Skeleton className='h-6 w-24' />
+              ) : (
+                `${totalCost.toLocaleString('ru-RU')} руб.`
+              )}
+            </span>
           </div>
           <Button size='lg' className='w-full' disabled={!hasItems} onClick={goToCheckout}>
             Оформить заказ

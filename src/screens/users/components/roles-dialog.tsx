@@ -9,7 +9,7 @@ type RolesDialogProps = {
 };
 
 export const RolesDialog: FC<RolesDialogProps> = ({ user }) => {
-  const { data: roles } = useRoles();
+  const { data: roles, isLoading } = useRoles();
   const toggleRole = useToggleUserRole();
   const assignedRoleIds = new Set(user.roles.map(role => role.id));
 
@@ -24,6 +24,7 @@ export const RolesDialog: FC<RolesDialogProps> = ({ user }) => {
       title='Роли пользователя'
       description={user.emailAddress}
       cols={1}
+      isLoading={isLoading}
       isPending={toggleRole.isPending}
       isError={toggleRole.isError}
       errorMessage='Не удалось изменить роли, попробуйте снова'

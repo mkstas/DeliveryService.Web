@@ -82,9 +82,21 @@ export const RouteGuard: FC<RouteGuardProps> = ({ rule, section, children }) => 
 
   if (isLoading || isAnonymous || !isAllowed) {
     return (
-      <div className='flex flex-col gap-4 p-6'>
-        <Skeleton className='h-8 w-48' />
-        <Skeleton className='h-24 w-full' />
+      <div className='flex min-h-svh w-full'>
+        <div className='hidden w-64 shrink-0 flex-col gap-3 border-r p-3 md:flex'>
+          <div className='flex items-center gap-2'>
+            <Skeleton className='size-8 rounded-lg' />
+            <Skeleton className='h-4 w-28' />
+          </div>
+          {Array.from({ length: 6 }, (_, index) => (
+            <Skeleton key={index} className='h-8 w-full' />
+          ))}
+        </div>
+        <div className='flex flex-1 flex-col gap-4 p-4'>
+          <Skeleton className='h-8 w-40' />
+          <Skeleton className='h-10 w-full' />
+          <Skeleton className='h-64 w-full' />
+        </div>
       </div>
     );
   }

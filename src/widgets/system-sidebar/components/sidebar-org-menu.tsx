@@ -9,6 +9,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  Skeleton,
   useSidebar,
 } from '@/shared/ui';
 import { FC } from 'react';
@@ -17,9 +18,10 @@ import Link from 'next/link';
 
 type SidebarOrgMenuProps = {
   title?: string;
+  isLoading?: boolean;
 };
 
-export const SidebarOrgMenu: FC<SidebarOrgMenuProps> = ({ title = 'Доставички Inc' }) => {
+export const SidebarOrgMenu: FC<SidebarOrgMenuProps> = ({ title = 'Доставички Inc', isLoading }) => {
   const { isMobile } = useSidebar();
 
   return (
@@ -30,7 +32,7 @@ export const SidebarOrgMenu: FC<SidebarOrgMenuProps> = ({ title = 'Достав�
             <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-white'>
               <SnailIcon className='size-8' />
             </div>
-            <span className='truncate font-medium'>{title}</span>
+            {isLoading ? <Skeleton className='h-4 w-28' /> : <span className='truncate font-medium'>{title}</span>}
             <ChevronsUpDownIcon className='ml-auto' />
           </DropdownMenuTrigger>
           <DropdownMenuContent className='w-56' side={isMobile ? 'bottom' : 'right'}>

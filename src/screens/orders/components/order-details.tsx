@@ -2,14 +2,24 @@
 
 import { useDishes } from '@/screens/dishes';
 import type { OrderDish } from '@/shared/api';
-import { Badge } from '@/shared/ui';
+import { Badge, Skeleton } from '@/shared/ui';
 
 type OrderDetailsProps = {
   details: OrderDish[] | null;
 };
 
 export const OrderDetails = ({ details }: OrderDetailsProps) => {
-  const { data: dishes } = useDishes();
+  const { data: dishes, isLoading } = useDishes();
+
+  if (isLoading) {
+    return (
+      <div className='flex flex-wrap gap-1'>
+        {Array.from({ length: 2 }, (_, index) => (
+          <Skeleton key={index} className='h-5 w-20 rounded-4xl' />
+        ))}
+      </div>
+    );
+  }
 
   if (!details?.length) {
     return <span className='text-muted-foreground'>—</span>;

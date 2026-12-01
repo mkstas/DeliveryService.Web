@@ -4,6 +4,7 @@ import { type EntityColumn, EntityTable, RemoveDialog } from '@/features/crud';
 import { FormDialog } from '@/features/form';
 import { useSpecifications } from '@/screens/specifications';
 import type { Dish, DishSpecification } from '@/shared/api';
+import { Skeleton } from '@/shared/ui';
 import { ChevronDownIcon } from 'lucide-react';
 import { useDeleteDishSpecification } from '../hooks/mutations';
 import { AddDishSpecificationForm } from './add-dish-specification-form';
@@ -14,7 +15,7 @@ type DishSpecificationsDialogProps = {
 };
 
 export const DishSpecificationsDialog = ({ dish }: DishSpecificationsDialogProps) => {
-  const { data: specifications } = useSpecifications();
+  const { data: specifications, isLoading: isLoadingSpecifications } = useSpecifications();
   const deleteDishSpecification = useDeleteDishSpecification();
 
   const getSpecificationName = (specificationId: string) =>
@@ -23,7 +24,12 @@ export const DishSpecificationsDialog = ({ dish }: DishSpecificationsDialogProps
   const columns: EntityColumn<DishSpecification>[] = [
     {
       header: 'Характеристика',
-      cell: specification => getSpecificationName(specification.specificationId),
+      cell: specification =>
+        isLoadingSpecifications ? (
+          <Skeleton className='h-4 w-24' />
+        ) : (
+          getSpecificationName(specification.specificationId)
+        ),
     },
     {
       header: 'Значение',

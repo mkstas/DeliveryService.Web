@@ -11,7 +11,7 @@ import {
   SubmitButton,
 } from '@/features/form';
 import type { Dish, DishIngredient } from '@/shared/api';
-import { FieldGroup } from '@/shared/ui';
+import { FieldGroup, Skeleton } from '@/shared/ui';
 import { type FC } from 'react';
 import { ChevronDownIcon, LeafyGreenIcon } from 'lucide-react';
 import { z } from 'zod';
@@ -32,7 +32,7 @@ type AddDishIngredientFormProps = {
 
 const AddDishIngredientForm: FC<AddDishIngredientFormProps> = ({ dishId, usedIngredientIds }) => {
   const addIngredient = useAddMyDishIngredient();
-  const { data: restaurant } = useMyRestaurant();
+  const { data: restaurant, isLoading: isLoadingRestaurant } = useMyRestaurant();
 
   const availableIngredients = (restaurant?.ingredients ?? []).filter(
     ingredient => !usedIngredientIds.includes(ingredient.id),
@@ -61,20 +61,27 @@ const AddDishIngredientForm: FC<AddDishIngredientFormProps> = ({ dishId, usedIng
 
   return (
     <div className='flex flex-col gap-2'>
-      <FormShell form={form}>
-        <FieldGroup className='sm:flex-row sm:items-start sm:gap-3'>
-          <SelectField
-            form={form}
-            name='ingredientId'
-            options={availableIngredients.map(ingredient => ({ value: ingredient.id, label: ingredient.name }))}
-            placeholder='Выберите ингредиент'
-            disabled={!hasAvailableIngredients}
-          />
-          <SubmitButton form={form} className='max-sm:w-full' disabled={!hasAvailableIngredients}>
-            Добавить
-          </SubmitButton>
-        </FieldGroup>
-      </FormShell>
+      {isLoadingRestaurant ? (
+        <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3'>
+          <Skeleton className='h-8 w-full' />
+          <Skeleton className='h-8 w-24 shrink-0' />
+        </div>
+      ) : (
+        <FormShell form={form}>
+          <FieldGroup className='sm:flex-row sm:items-start sm:gap-3'>
+            <SelectField
+              form={form}
+              name='ingredientId'
+              options={availableIngredients.map(ingredient => ({ value: ingredient.id, label: ingredient.name }))}
+              placeholder='Выберите ингредиент'
+              disabled={!hasAvailableIngredients}
+            />
+            <SubmitButton form={form} className='max-sm:w-full' disabled={!hasAvailableIngredients}>
+              Добавить
+            </SubmitButton>
+          </FieldGroup>
+        </FormShell>
+      )}
     </div>
   );
 };
