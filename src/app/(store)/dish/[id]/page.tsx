@@ -6,7 +6,7 @@ export default async function DishPage({ params }: { params: Promise<{ id: strin
 
   return (
     <>
-      <div className='container mx-auto'>
+      <div className='container mx-auto px-2'>
         <HomeScreen />
       </div>
       <DishModal dishId={id} closeBehavior='push' />

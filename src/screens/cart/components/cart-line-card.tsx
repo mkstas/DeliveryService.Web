@@ -58,12 +58,12 @@ export const CartLineCard = ({ line }: CartLineCardProps) => {
           </div>
 
           <div className='mt-1 flex items-center justify-between gap-2'>
-            <div className='flex items-center gap-1 rounded-full bg-muted/70 p-0.5'>
+            <div className='flex items-center gap-1 rounded-xl bg-muted/70 p-0.5'>
               <Button
                 type='button'
                 variant='ghost'
                 size='icon-xs'
-                className='rounded-full'
+                className='rounded-lg'
                 aria-label={`Уменьшить количество «${line.name}»`}
                 disabled={isBusy}
                 onClick={() => changeQuantity(line.quantity - 1)}
@@ -75,7 +75,7 @@ export const CartLineCard = ({ line }: CartLineCardProps) => {
                 type='button'
                 variant='ghost'
                 size='icon-xs'
-                className='rounded-full'
+                className='rounded-lg'
                 aria-label={`Увеличить количество «${line.name}»`}
                 disabled={isBusy}
                 onClick={() => changeQuantity(line.quantity + 1)}

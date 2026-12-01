@@ -33,7 +33,7 @@ export const EstablishmentFilter = ({ restaurants, isLoading, selectedIds, onTog
           getLabel={restaurant => restaurant.name}
           selectedIds={selectedIds}
           onToggle={(restaurant, checked) => onToggle(restaurant.id, checked)}
-          className='grid max-h-64 scrollbar-none gap-2 overflow-y-auto'
+          className='grid max-h-64 scrollbar-thin gap-2 overflow-y-auto'
         />
       ) : (
         <p className='text-sm text-muted-foreground'>Заведения не найдены</p>

@@ -7,16 +7,18 @@ import type { Dish, DishFilters } from '@/shared/api';
 import { useDebouncedValue, useInfiniteScroll } from '@/shared/lib/hooks';
 import { Button, Card, CardContent, CardHeader, CardTitle } from '@/shared/ui';
 import { useCallback, useMemo, useState } from 'react';
-import { SearchXIcon, SlidersHorizontalIcon } from 'lucide-react';
+import { FunnelIcon, SearchXIcon } from 'lucide-react';
 import { CategoryTabs } from './category-tabs';
 import { DishCard } from './dish-card';
 import { DishCardSkeleton } from './dish-card-skeleton';
 import { EstablishmentFilter } from './establishment-filter';
 import { HomeHero } from './home-hero';
+import { MobileCategorySelect } from './mobile-category-select';
+import { MobileFilters } from './mobile-filters';
 import { PriceFilter } from './price-filter';
 
 const PRICE_STEP = 10;
-const DISH_GRID_CLASS_NAME = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4';
+const DISH_GRID_CLASS_NAME = 'grid sm:grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4';
 const INITIAL_SKELETON_COUNT = 8;
 const NEXT_SKELETON_COUNT = 4;
 
@@ -96,39 +98,65 @@ export const HomeScreen = () => {
     <div className='flex flex-col gap-6'>
       <HomeHero />
 
-      <div className='grid grid-cols-[minmax(0,18rem)_minmax(0,1fr)] items-start gap-6'>
-        <Card className='sticky top-16 h-fit overflow-hidden'>
-          <CardHeader className='border-b'>
-            <div className='flex items-center justify-between gap-2'>
-              <CardTitle className='flex items-center gap-2 text-sm'>
-                <SlidersHorizontalIcon className='size-4 text-primary' />
-                Фильтры
-              </CardTitle>
-              {hasActiveFilters && (
-                <Button type='button' variant='link' size='sm' className='h-auto px-0' onClick={resetFilters}>
-                  Сбросить
-                </Button>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className='flex flex-col gap-6'>
-            <PriceFilter bounds={bounds} value={priceRange} onChange={setPriceRange} />
-            <EstablishmentFilter
-              restaurants={restaurants}
-              isLoading={isLoadingRestaurants}
-              selectedIds={new Set(restaurantIds)}
-              onToggle={toggleRestaurant}
-            />
-          </CardContent>
-        </Card>
-
-        <section id='menu' className='flex min-w-0 scroll-mt-24 flex-col gap-4'>
-          <CategoryTabs
+      <div className='flex items-center gap-2 lg:hidden'>
+        <MobileFilters
+          bounds={bounds}
+          priceRange={priceRange}
+          onPriceChange={setPriceRange}
+          restaurants={restaurants}
+          isLoadingRestaurants={isLoadingRestaurants}
+          selectedRestaurantIds={new Set(restaurantIds)}
+          onToggleRestaurant={toggleRestaurant}
+          hasActiveFilters={hasActiveFilters}
+          onReset={resetFilters}
+        />
+        <div className='min-w-0 flex-1'>
+          <MobileCategorySelect
             categories={categories}
             isLoading={isLoadingCategories}
             selectedId={categoryId}
             onSelect={setCategoryId}
           />
+        </div>
+      </div>
+
+      <div className='grid items-start gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]'>
+        <div className='hidden lg:block'>
+          <Card className='sticky top-16 h-fit overflow-hidden'>
+            <CardHeader className='border-b'>
+              <div className='flex items-center justify-between gap-2'>
+                <CardTitle className='flex items-center gap-2 text-sm'>
+                  <FunnelIcon className='size-4 text-primary' />
+                  Фильтры
+                </CardTitle>
+                {hasActiveFilters && (
+                  <Button type='button' variant='link' size='sm' className='h-auto px-0' onClick={resetFilters}>
+                    Сбросить
+                  </Button>
+                )}
+              </div>
+            </CardHeader>
+            <CardContent className='flex flex-col gap-6'>
+              <PriceFilter bounds={bounds} value={priceRange} onChange={setPriceRange} />
+              <EstablishmentFilter
+                restaurants={restaurants}
+                isLoading={isLoadingRestaurants}
+                selectedIds={new Set(restaurantIds)}
+                onToggle={toggleRestaurant}
+              />
+            </CardContent>
+          </Card>
+        </div>
+
+        <section id='menu' className='flex min-w-0 scroll-mt-24 flex-col gap-4'>
+          <div className='hidden lg:block'>
+            <CategoryTabs
+              categories={categories}
+              isLoading={isLoadingCategories}
+              selectedId={categoryId}
+              onSelect={setCategoryId}
+            />
+          </div>
 
           {isPending ? (
             <div className={DISH_GRID_CLASS_NAME}>

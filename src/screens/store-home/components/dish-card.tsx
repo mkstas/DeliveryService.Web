@@ -54,7 +54,7 @@ export const DishCard = ({ dish, restaurantName, restaurantImageName, categoryNa
           {dish.description && <p className='line-clamp-2 text-sm text-muted-foreground'>{dish.description}</p>}
           <div className='mt-auto flex flex-wrap items-center gap-1.5 pt-1'>
             {restaurantName && (
-              <div className='flex items-center gap-1.5'>
+              <div className='flex min-w-0 items-center gap-1.5'>
                 <div className='relative size-5 shrink-0 overflow-hidden rounded-md bg-muted'>
                   {restaurantImageUrl ? (
                     <Image src={restaurantImageUrl} alt='' fill sizes='20px' className='object-cover' unoptimized />
@@ -64,10 +64,16 @@ export const DishCard = ({ dish, restaurantName, restaurantImageName, categoryNa
                     </div>
                   )}
                 </div>
-                <Badge variant='secondary'>{restaurantName}</Badge>
+                <Badge variant='secondary' className='max-w-full truncate'>
+                  {restaurantName}
+                </Badge>
               </div>
             )}
-            {categoryName && <Badge variant='outline'>{categoryName}</Badge>}
+            {categoryName && (
+              <Badge variant='outline' className='max-w-full truncate'>
+                {categoryName}
+              </Badge>
+            )}
           </div>
         </CardContent>
       </Card>

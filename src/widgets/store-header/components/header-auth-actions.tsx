@@ -12,7 +12,7 @@ export const HaderAuthActions: FC = () => {
   const { data: user, isLoading } = useUserMe();
 
   if (isLoading) {
-    return <Skeleton className='h-8 w-28 rounded-lg' />;
+    return <Skeleton className='h-7 w-28 rounded-lg' />;
   }
 
   if (!user) {

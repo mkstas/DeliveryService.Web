@@ -19,10 +19,10 @@ export const StoreHeader: FC<StoreHeaderProps> = ({ cart }) => {
           </div>
           <span className='font-bold uppercase'>Доставички</span>
         </Link>
-        <div className='flex flex-1 justify-center px-4'>
+        <div className='hidden flex-1 justify-center px-4 md:flex'>
           <HeaderSearch />
         </div>
-        <div className='flex shrink-0 items-center gap-2'>
+        <div className='hidden shrink-0 items-center gap-2 md:flex'>
           {cart}
           <HaderAuthActions />
         </div>

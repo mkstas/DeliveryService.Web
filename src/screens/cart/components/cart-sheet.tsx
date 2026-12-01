@@ -3,7 +3,7 @@
 import { ROUTES } from '@/shared/config';
 import { useUserMe } from '@/shared/lib/auth/hooks';
 import { Button, Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Skeleton } from '@/shared/ui';
-import { type ReactNode, useState } from 'react';
+import { type ReactElement, type ReactNode, useState } from 'react';
 import { ArrowRightIcon, LogInIcon, ShoppingCartIcon, SparklesIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -33,7 +33,11 @@ const EmptyState = ({
   </div>
 );
 
-export const CartSheet = () => {
+type CartSheetProps = {
+  trigger?: ReactElement;
+};
+
+export const CartSheet = ({ trigger }: CartSheetProps = {}) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const { data: user, isLoading: isLoadingUser } = useUserMe();
@@ -51,18 +55,20 @@ export const CartSheet = () => {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger
-        render={<Button variant='default' size='sm' className='gap-2 pl-2' />}
-        aria-label='Открыть корзину'
-        title='Корзина'
-      >
-        <ShoppingCartIcon />
-        {isLoadingUser || isLoading ? (
-          <Skeleton className='h-3 w-12' />
-        ) : (
+      {trigger ? (
+        <SheetTrigger render={trigger} />
+      ) : !isLoadingUser || !isLoading ? (
+        <SheetTrigger
+          render={<Button variant='default' size='sm' className='pl-2' />}
+          aria-label='Открыть корзину'
+          title='Корзина'
+        >
+          <ShoppingCartIcon />
           <span className='tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
-        )}
-      </SheetTrigger>
+        </SheetTrigger>
+      ) : (
+        <Skeleton className='h-7 w-24' />
+      )}
 
       <SheetContent side='right' className='w-full gap-0 sm:max-w-md'>
         <SheetHeader className='relative overflow-hidden border-b'>
