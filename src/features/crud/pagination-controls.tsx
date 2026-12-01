@@ -1,8 +1,8 @@
 'use client';
 
 import { Button } from '@/shared/ui';
-import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { cn } from 'cn';
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 
 export type PaginationControlsProps = {
   page: number;

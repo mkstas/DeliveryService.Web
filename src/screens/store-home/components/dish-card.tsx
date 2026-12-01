@@ -22,35 +22,40 @@ export const DishCard = ({ dish, restaurantName, restaurantImageName, categoryNa
     <Link
       href={ROUTES.DISH(dish.id)}
       aria-label={`Открыть блюдо «${dish.name}»`}
-      className='block h-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring'
+      className='group block h-full rounded-xl transition-transform outline-none hover:-translate-y-1 focus-visible:-translate-y-1'
     >
-      <Card size='sm' className='h-full pt-0'>
-        <div className='relative aspect-[4/3] w-full overflow-hidden bg-muted'>
+      <Card
+        size='sm'
+        className='h-full gap-0 overflow-hidden pt-0 transition-colors group-hover:border-primary group-focus-visible:border-primary'
+      >
+        <div className='relative aspect-4/3 w-full overflow-hidden border-b'>
           {imageUrl ? (
             <Image
+              loading='eager'
               src={imageUrl}
               alt={dish.name}
               fill
-              sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'
+              sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1536px) 33vw, 25vw'
               className='object-cover'
               unoptimized
             />
           ) : (
             <div className='flex size-full items-center justify-center'>
-              <ImageIcon className='size-8 text-muted-foreground' />
+              <ImageIcon className='size-6 text-muted-foreground' />
             </div>
           )}
+          <span className='absolute right-2 bottom-2 rounded-full border bg-background px-2.5 py-1 text-xs font-semibold'>
+            {dish.price.toLocaleString('ru-RU')} руб.
+          </span>
         </div>
-        <CardContent className='flex flex-1 flex-col gap-2'>
-          <div className='flex items-start justify-between gap-2'>
-            <h3 className='leading-snug font-medium'>{dish.name}</h3>
-            <span className='shrink-0 font-semibold'>{dish.price.toLocaleString('ru-RU')} руб.</span>
-          </div>
+
+        <CardContent className='flex flex-1 flex-col gap-2 pt-4'>
+          <h3 className='leading-snug font-medium'>{dish.name}</h3>
           {dish.description && <p className='line-clamp-2 text-sm text-muted-foreground'>{dish.description}</p>}
           <div className='mt-auto flex flex-wrap items-center gap-1.5 pt-1'>
             {restaurantName && (
               <div className='flex items-center gap-1.5'>
-                <div className='relative size-5 shrink-0 overflow-hidden rounded-full bg-muted'>
+                <div className='relative size-5 shrink-0 overflow-hidden rounded-md bg-muted'>
                   {restaurantImageUrl ? (
                     <Image src={restaurantImageUrl} alt='' fill sizes='20px' className='object-cover' unoptimized />
                   ) : (

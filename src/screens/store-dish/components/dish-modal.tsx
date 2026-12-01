@@ -1,9 +1,9 @@
 'use client';
 
+import { AddToCart } from '@/screens/cart';
 import { useCategories } from '@/screens/categories';
 import { useDish } from '@/screens/dishes';
 import { useRestaurants } from '@/screens/restaurants';
-import { AddToCart } from '@/screens/cart';
 import { getDishImageUrl, ROUTES } from '@/shared/config';
 import { Badge, Dialog, DialogContent, DialogDescription, DialogTitle, Separator, Skeleton } from '@/shared/ui';
 import { ImageIcon } from 'lucide-react';

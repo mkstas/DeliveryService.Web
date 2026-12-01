@@ -6,7 +6,7 @@ export default function StoreLayout({ children, modal }: { children: ReactNode; 
   return (
     <>
       <StoreHeader cart={<CartSheet />} />
-      <main className='w-full py-8'>{children}</main>
+      <main className='w-full py-6'>{children}</main>
       {modal}
     </>
   );

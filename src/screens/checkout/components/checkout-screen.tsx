@@ -1,9 +1,5 @@
 'use client';
 
-import { useCartSummary, useRemoveCartItem } from '@/screens/cart';
-import { ROUTES } from '@/shared/config';
-import { useUserMe } from '@/shared/lib/auth/hooks';
-import { Button, Card, CardContent, CardHeader, CardTitle, FieldGroup, Separator, Skeleton } from '@/shared/ui';
 import {
   clearServerErrors,
   FormShell,
@@ -13,9 +9,25 @@ import {
   TextareaField,
   TextField,
 } from '@/features/form';
-import { ShoppingCartIcon, StoreIcon } from 'lucide-react';
+import { useCartSummary, useRemoveCartItem } from '@/screens/cart';
+import { ROUTES } from '@/shared/config';
+import { useUserMe } from '@/shared/lib/auth/hooks';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  DecorBlobs,
+  DotGrid,
+  FieldGroup,
+  GradientText,
+  Separator,
+  Skeleton,
+} from '@/shared/ui';
+import { ArrowRightIcon, ReceiptTextIcon, ShoppingCartIcon, SparklesIcon, StoreIcon, TruckIcon } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { useForm } from '@tanstack/react-form';
 import { useCreateOrder } from '../hooks/mutations';
@@ -87,81 +99,84 @@ export const CheckoutScreen = () => {
   const { data: user, isLoading: isLoadingUser } = useUserMe();
   const { summary, isLoading } = useCartSummary();
 
-  if (isLoadingUser || isLoading) {
-    return (
-      <div className='mx-auto flex w-full max-w-2xl flex-col gap-4'>
-        <Skeleton className='h-8 w-48' />
-        <Skeleton className='h-40 w-full rounded-xl' />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <div className='mx-auto flex w-full max-w-md flex-col items-center gap-3 py-12 text-center'>
-        <div className='flex size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground'>
-          <ShoppingCartIcon className='size-6' />
-        </div>
-        <p className='font-medium'>Войдите, чтобы оформить заказ</p>
-        <Button render={<Link href={ROUTES.LOGIN} />}>Войти</Button>
-      </div>
-    );
-  }
-
   const lines = summary?.lines ?? [];
   const totalCost = summary?.totalCost ?? 0;
 
-  if (lines.length === 0) {
+  if (isLoadingUser || isLoading) {
     return (
-      <div className='mx-auto flex w-full max-w-md flex-col items-center gap-3 py-12 text-center'>
-        <div className='flex size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground'>
-          <ShoppingCartIcon className='size-6' />
-        </div>
-        <p className='font-medium'>Корзина пуста</p>
-        <p className='text-sm text-muted-foreground'>Добавьте блюда в корзину, чтобы оформить заказ.</p>
-        <Button render={<Link href={ROUTES.STORE} />}>Перейти в меню</Button>
+      <div className='flex w-full flex-col gap-4'>
+        <Skeleton className='h-32 w-full rounded-xl' />
+        <Skeleton className='h-64 w-full rounded-xl' />
       </div>
     );
   }
 
+  if (!user) return notFound();
+
+  if (lines.length === 0) return notFound();
+
   const details = lines.map(line => ({ dishId: line.dishId, quantity: line.quantity }));
+  const totalQuantity = summary?.totalQuantity ?? 0;
 
   return (
     <div className='flex w-full flex-col gap-6'>
-      <h1 className='text-2xl font-bold'>Оформление заказа</h1>
+      <section className='relative overflow-hidden rounded-xl border bg-background p-6'>
+        <DotGrid className='opacity-40' />
+        <div className='relative flex flex-col gap-3'>
+          <h1 className='text-2xl font-extrabold tracking-tight text-balance sm:text-3xl'>
+            Оформление <GradientText>заказа</GradientText>
+          </h1>
+          <p className='max-w-lg text-sm text-muted-foreground'>
+            Проверьте состав заказа, укажите адрес и реквизиты <br /> курьер привезёт всё горячим и вовремя.
+          </p>
+        </div>
+      </section>
 
       <div className='grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]'>
-        <Card>
+        <Card className='overflow-hidden'>
           <CardHeader className='border-b'>
-            <CardTitle>Данные доставки</CardTitle>
+            <CardTitle className='flex items-center gap-2 text-sm'>
+              <TruckIcon className='size-4 text-primary' />
+              Оформление доставки
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <CheckoutForm cost={totalCost} details={details} />
           </CardContent>
         </Card>
 
-        <Card className='h-fit lg:sticky lg:top-4'>
+        <Card className='h-fit overflow-hidden lg:sticky lg:top-4'>
           <CardHeader className='border-b'>
-            <CardTitle>Ваш заказ</CardTitle>
+            <CardTitle className='flex items-center justify-between gap-2 text-sm'>
+              <span className='flex items-center gap-2'>
+                <ReceiptTextIcon className='size-4 text-primary' />
+                Ваш заказ
+              </span>
+              <span className='text-xs font-normal text-muted-foreground'>{totalQuantity} шт.</span>
+            </CardTitle>
           </CardHeader>
           <CardContent className='flex flex-col gap-3'>
-            <ul className='flex flex-col gap-2'>
+            <ul className='flex flex-col gap-2.5'>
               {lines.map(line => (
                 <li key={line.id} className='flex items-start justify-between gap-3 text-sm'>
                   <span className='min-w-0'>
                     <span className='block truncate'>{line.name}</span>
-                    <span className='block text-xs text-muted-foreground'>{line.quantity} шт.</span>
+                    <span className='block text-xs text-muted-foreground'>
+                      {line.quantity} шт. · {line.price.toLocaleString('ru-RU')} руб.
+                    </span>
                   </span>
-                  <span className='shrink-0 tabular-nums'>{line.lineTotal.toLocaleString('ru-RU')} руб.</span>
+                  <span className='shrink-0 font-medium tabular-nums'>
+                    {line.lineTotal.toLocaleString('ru-RU')} руб.
+                  </span>
                 </li>
               ))}
             </ul>
+
             <Separator />
-            <div className='flex items-center justify-between gap-2'>
-              <span className='text-muted-foreground'>Итого</span>
-              <span className='text-lg font-semibold tabular-nums'>
-                {totalCost.toLocaleString('ru-RU')} руб.
-              </span>
+
+            <div className='flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5'>
+              <span className='text-sm text-muted-foreground'>Итого</span>
+              <span className='text-xl font-bold tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
             </div>
           </CardContent>
         </Card>

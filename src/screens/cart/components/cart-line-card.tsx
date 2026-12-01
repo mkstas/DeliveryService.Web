@@ -2,6 +2,7 @@
 
 import { getDishImageUrl } from '@/shared/config';
 import { Button, Card, CardContent } from '@/shared/ui';
+import { cn } from 'cn';
 import { ImageIcon, MinusIcon, PlusIcon, StoreIcon, Trash2Icon } from 'lucide-react';
 import Image from 'next/image';
 import { useRemoveCartItem, useUpdateCartItem } from '../hooks/mutations';
@@ -28,14 +29,14 @@ export const CartLineCard = ({ line }: CartLineCardProps) => {
   };
 
   return (
-    <Card size='sm' className='py-2'>
-      <CardContent className='flex items-start gap-3'>
-        <div className='relative size-16 shrink-0 overflow-hidden rounded-md bg-muted'>
+    <Card size='sm' className='group border py-0 transition-colors hover:border-primary'>
+      <CardContent className='flex items-start gap-3 p-3'>
+        <div className='relative size-20 shrink-0 overflow-hidden rounded-lg border bg-muted'>
           {imageUrl ? (
-            <Image src={imageUrl} alt={line.name} fill sizes='64px' className='object-cover' unoptimized />
+            <Image src={imageUrl} alt={line.name} fill sizes='80px' className='object-cover' unoptimized />
           ) : (
             <div className='flex size-full items-center justify-center'>
-              <ImageIcon className='size-5 text-muted-foreground' />
+              <ImageIcon className='size-6 text-muted-foreground' />
             </div>
           )}
         </div>
@@ -43,35 +44,38 @@ export const CartLineCard = ({ line }: CartLineCardProps) => {
         <div className='flex min-w-0 flex-1 flex-col gap-1'>
           <div className='flex items-start justify-between gap-2'>
             <h3 className='leading-snug font-medium'>{line.name}</h3>
-            <span className='shrink-0 font-semibold'>{line.lineTotal.toLocaleString('ru-RU')} руб.</span>
           </div>
 
           {line.restaurantName && (
             <div className='flex items-center gap-1.5 text-xs text-muted-foreground'>
-              <StoreIcon className='size-3.5 shrink-0' />
               <span className='truncate'>{line.restaurantName}</span>
             </div>
           )}
 
-          <span className='text-xs text-muted-foreground'>{line.price.toLocaleString('ru-RU')} руб. за шт.</span>
+          <div className='flex items-center justify-between gap-2'>
+            <span className='text-xs text-muted-foreground'>{line.price.toLocaleString('ru-RU')} руб. за шт.</span>
+            <span className='shrink-0 font-semibold tabular-nums'>{line.lineTotal.toLocaleString('ru-RU')} руб.</span>
+          </div>
 
           <div className='mt-1 flex items-center justify-between gap-2'>
-            <div className='flex items-center gap-1'>
+            <div className='flex items-center gap-1 rounded-full bg-muted/70 p-0.5'>
               <Button
                 type='button'
-                variant='outline'
+                variant='ghost'
                 size='icon-xs'
+                className='rounded-full'
                 aria-label={`Уменьшить количество «${line.name}»`}
                 disabled={isBusy}
                 onClick={() => changeQuantity(line.quantity - 1)}
               >
                 <MinusIcon />
               </Button>
-              <span className='min-w-8 text-center text-sm font-medium tabular-nums'>{line.quantity}</span>
+              <span className='min-w-7 text-center text-sm font-semibold tabular-nums'>{line.quantity}</span>
               <Button
                 type='button'
-                variant='outline'
+                variant='ghost'
                 size='icon-xs'
+                className='rounded-full'
                 aria-label={`Увеличить количество «${line.name}»`}
                 disabled={isBusy}
                 onClick={() => changeQuantity(line.quantity + 1)}
@@ -83,7 +87,11 @@ export const CartLineCard = ({ line }: CartLineCardProps) => {
             <Button
               type='button'
               variant='ghost'
-              size='icon-xs'
+              size='sm'
+              className={cn(
+                'text-muted-foreground hover:bg-destructive/10 hover:text-destructive',
+                isBusy && 'opacity-50',
+              )}
               aria-label={`Удалить «${line.name}» из корзины`}
               disabled={isBusy}
               onClick={() => removeCartItem.mutate(line.id)}

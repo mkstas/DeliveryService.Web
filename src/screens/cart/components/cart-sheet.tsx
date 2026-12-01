@@ -2,24 +2,36 @@
 
 import { ROUTES } from '@/shared/config';
 import { useUserMe } from '@/shared/lib/auth/hooks';
-import {
-  Button,
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-  Separator,
-  Skeleton,
-} from '@/shared/ui';
-import { ShoppingCartIcon } from 'lucide-react';
+import { Button, Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Skeleton } from '@/shared/ui';
+import { type ReactNode, useState } from 'react';
+import { ArrowRightIcon, LogInIcon, ShoppingCartIcon, SparklesIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
 import { useCartSummary } from '../hooks/queries';
 import { CartLineCard } from './cart-line-card';
+
+const EmptyState = ({
+  icon,
+  title,
+  description,
+  action,
+}: {
+  icon: ReactNode;
+  title: string;
+  description: string;
+  action?: ReactNode;
+}) => (
+  <div className='relative overflow-hidden rounded-xl border border-dashed p-6'>
+    <div className='relative flex flex-col items-center gap-3 text-center'>
+      <div className='flex size-14 items-center justify-center rounded-xl bg-primary/10 text-primary'>{icon}</div>
+      <div className='flex flex-col gap-1'>
+        <p className='font-medium'>{title}</p>
+        <p className='text-sm text-muted-foreground'>{description}</p>
+      </div>
+      {action}
+    </div>
+  </div>
+);
 
 export const CartSheet = () => {
   const router = useRouter();
@@ -29,7 +41,6 @@ export const CartSheet = () => {
 
   const isAuthenticated = Boolean(user);
   const totalCost = summary?.totalCost ?? 0;
-  const totalQuantity = summary?.totalQuantity ?? 0;
   const lines = summary?.lines ?? [];
   const hasItems = lines.length > 0;
 
@@ -41,60 +52,68 @@ export const CartSheet = () => {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        render={<Button variant='secondary' size='sm' className='gap-2 pl-2' />}
+        render={<Button variant='default' size='sm' className='gap-2 pl-2' />}
         aria-label='Открыть корзину'
         title='Корзина'
       >
         <ShoppingCartIcon />
         <span className='tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
-        {totalQuantity > 0 && (
-          <span className='-mr-0.5 inline-flex min-w-5 items-center justify-center rounded-md bg-primary px-1.5 text-xs font-semibold text-primary-foreground tabular-nums'>
-            {totalQuantity}
-          </span>
-        )}
       </SheetTrigger>
 
-      <SheetContent side='right' className='w-full sm:max-w-md'>
-        <SheetHeader className='border-b'>
-          <SheetTitle>Корзина</SheetTitle>
-          <SheetDescription className='sr-only'>Позиции корзины и оформление заказа</SheetDescription>
+      <SheetContent side='right' className='w-full gap-0 sm:max-w-md'>
+        <SheetHeader className='relative overflow-hidden border-b'>
+          <div className='relative flex items-center gap-3 pr-9'>
+            <div className='flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary'>
+              <ShoppingCartIcon className='size-5' />
+            </div>
+            <div className='flex min-w-0 flex-col'>
+              <SheetTitle className='flex items-center gap-2'>Корзина</SheetTitle>
+            </div>
+          </div>
         </SheetHeader>
 
-        <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4'>
+        <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4'>
           {isLoadingUser || (isAuthenticated && isLoading) ? (
-            Array.from({ length: 2 }, (_, index) => <Skeleton key={index} className='h-24 w-full rounded-lg' />)
+            Array.from({ length: 2 }, (_, index) => <Skeleton key={index} className='h-24 w-full rounded-xl' />)
           ) : !isAuthenticated ? (
-            <div className='flex flex-col items-center gap-3 py-10 text-center'>
-              <div className='flex size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground'>
-                <ShoppingCartIcon className='size-6' />
-              </div>
-              <p className='font-medium'>Войдите, чтобы пользоваться корзиной</p>
-              <p className='text-sm text-muted-foreground'>Добавляйте блюда в корзину после входа в аккаунт.</p>
-              <Button render={<Link href={ROUTES.LOGIN} />} onClick={() => setOpen(false)}>
-                Войти
-              </Button>
-            </div>
+            <EmptyState
+              icon={<LogInIcon className='size-6' />}
+              title='Войдите для добавления блюд в корзину'
+              description='Добавляйте блюда в корзину после входа в аккаунт.'
+              action={
+                <Button render={<Link href={ROUTES.LOGIN} />} onClick={() => setOpen(false)} className='gap-2'>
+                  Войти
+                  <ArrowRightIcon className='size-4' />
+                </Button>
+              }
+            />
           ) : !hasItems ? (
-            <div className='flex flex-col items-center gap-3 py-10 text-center'>
-              <div className='flex size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground'>
-                <ShoppingCartIcon className='size-6' />
-              </div>
-              <p className='font-medium'>Корзина пуста</p>
-              <p className='text-sm text-muted-foreground'>Выберите блюда в меню, чтобы добавить их в корзину.</p>
-            </div>
+            <EmptyState
+              icon={<ShoppingCartIcon className='size-6' />}
+              title='Корзина пуста'
+              description='Выберите блюда в меню'
+              action={
+                <Button variant='outline' render={<Link href={ROUTES.STORE} />} onClick={() => setOpen(false)}>
+                  <SparklesIcon className='size-4' />
+                  Перейти в меню
+                </Button>
+              }
+            />
           ) : (
             lines.map(line => <CartLineCard key={line.id} line={line} />)
           )}
         </div>
 
-        <SheetFooter className='border-t'>
-          <div className='flex items-center justify-between gap-2 text-sm'>
-            <span className='text-muted-foreground'>Итого</span>
-            <span className='text-lg font-semibold tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
+        <SheetFooter className='border-t bg-muted/30 p-4'>
+          <div className='flex items-center justify-between gap-2 rounded-xl border px-3 py-2'>
+            <div className='flex flex-col'>
+              <span className='text-xs text-muted-foreground'>Итого</span>
+            </div>
+            <span className='text-xl font-bold tabular-nums'>{totalCost.toLocaleString('ru-RU')} руб.</span>
           </div>
-          <Separator />
           <Button size='lg' className='w-full' disabled={!hasItems} onClick={goToCheckout}>
             Оформить заказ
+            <ArrowRightIcon className='size-4' />
           </Button>
         </SheetFooter>
       </SheetContent>

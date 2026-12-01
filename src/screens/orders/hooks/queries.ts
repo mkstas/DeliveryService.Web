@@ -12,7 +12,8 @@ export const useOrders = () => {
 export const usePagedOrders = (page: number) => {
   return useQuery<PagedResult<Order> | null>({
     queryKey: [...queryKeys.orders, 'paged', page],
-    queryFn: () => httpOptional<PagedResult<Order>>(apiEndpoints.orders.paged, { query: { page, pageSize: PAGE_SIZE } }),
+    queryFn: () =>
+      httpOptional<PagedResult<Order>>(apiEndpoints.orders.paged, { query: { page, pageSize: PAGE_SIZE } }),
     placeholderData: keepPreviousData,
     retry: false,
   });

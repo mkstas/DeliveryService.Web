@@ -3,9 +3,9 @@
 import { ROUTES } from '@/shared/config';
 import { useUserMe } from '@/shared/lib/auth/hooks';
 import { Button } from '@/shared/ui';
+import { useState } from 'react';
 import { LoaderCircleIcon, MinusIcon, PlusIcon, ShoppingCartIcon } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
 import { useAddCartItem } from '../hooks/mutations';
 
 type AddToCartProps = {
@@ -57,8 +57,7 @@ export const AddToCart = ({ dishId, dishName }: AddToCartProps) => {
         disabled={addCartItem.isPending}
         onClick={() => addCartItem.mutate({ dishId, quantity })}
       >
-        {addCartItem.isPending ? <LoaderCircleIcon className='animate-spin' /> : <ShoppingCartIcon />}
-        В корзину
+        {addCartItem.isPending ? <LoaderCircleIcon className='animate-spin' /> : <ShoppingCartIcon />}В корзину
       </Button>
     </div>
   );

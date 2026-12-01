@@ -11,7 +11,7 @@ type StoreHeaderProps = {
 
 export const StoreHeader: FC<StoreHeaderProps> = ({ cart }) => {
   return (
-    <header className='border-b bg-background py-4'>
+    <header className='sticky top-0 z-30 border-b bg-background py-3'>
       <div className='container mx-auto flex items-center justify-between gap-4 px-2'>
         <Link href={ROUTES.STORE} className='flex shrink-0 items-center gap-3'>
           <div className='flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-white'>

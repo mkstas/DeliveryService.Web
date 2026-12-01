@@ -66,7 +66,7 @@ export const HeaderSearch = () => {
         <div
           id='header-dish-search-results'
           role='listbox'
-          className='absolute top-full right-0 left-0 z-50 mt-2 max-h-80 overflow-y-auto rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10'
+          className='absolute top-full right-0 left-0 z-50 mt-2 max-h-80 scrollbar-none overflow-hidden overflow-y-scroll rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-popover'
         >
           {isSearching ? (
             <div className='flex flex-col gap-1'>

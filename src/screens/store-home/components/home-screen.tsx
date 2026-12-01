@@ -5,16 +5,18 @@ import { useDishes, useInfiniteDishes } from '@/screens/dishes';
 import { useRestaurants } from '@/screens/restaurants';
 import type { Dish, DishFilters } from '@/shared/api';
 import { useDebouncedValue, useInfiniteScroll } from '@/shared/lib/hooks';
-import { Card, CardContent, Separator } from '@/shared/ui';
+import { Button, Card, CardContent, CardHeader, CardTitle, Separator } from '@/shared/ui';
 import { useCallback, useMemo, useState } from 'react';
+import { SearchXIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { CategoryTabs } from './category-tabs';
 import { DishCard } from './dish-card';
 import { DishCardSkeleton } from './dish-card-skeleton';
 import { EstablishmentFilter } from './establishment-filter';
+import { HomeHero } from './home-hero';
 import { PriceFilter } from './price-filter';
 
 const PRICE_STEP = 10;
-const DISH_GRID_CLASS_NAME = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4';
+const DISH_GRID_CLASS_NAME = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4';
 const INITIAL_SKELETON_COUNT = 8;
 const NEXT_SKELETON_COUNT = 4;
 
@@ -80,65 +82,94 @@ export const HomeScreen = () => {
     );
   };
 
+  const hasActiveFilters = priceRange !== null || restaurantIds.length > 0 || categoryId !== undefined;
+
+  const resetFilters = () => {
+    setPriceRange(null);
+    setRestaurantIds([]);
+    setCategoryId(undefined);
+  };
+
   const dishes = data?.pages.flatMap(page => page.items) ?? [];
 
   return (
-    <div className='grid items-start gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]'>
-      <Card className='h-fit lg:sticky lg:top-4'>
-        <CardContent className='flex flex-col gap-6'>
-          <PriceFilter bounds={bounds} value={priceRange} onChange={setPriceRange} />
-          <Separator />
-          <EstablishmentFilter
-            restaurants={restaurants}
-            isLoading={isLoadingRestaurants}
-            selectedIds={new Set(restaurantIds)}
-            onToggle={toggleRestaurant}
+    <div className='flex flex-col gap-6'>
+      <HomeHero />
+
+      <div className='grid grid-cols-[minmax(0,18rem)_minmax(0,1fr)] items-start gap-6'>
+        <Card className='sticky top-16 h-fit overflow-hidden'>
+          <CardHeader className='border-b'>
+            <div className='flex items-center justify-between gap-2'>
+              <CardTitle className='flex items-center gap-2 text-sm'>
+                <SlidersHorizontalIcon className='size-4 text-primary' />
+                Фильтры
+              </CardTitle>
+              {hasActiveFilters && (
+                <Button type='button' variant='link' size='sm' className='h-auto px-0' onClick={resetFilters}>
+                  Сбросить
+                </Button>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent className='flex flex-col gap-6'>
+            <PriceFilter bounds={bounds} value={priceRange} onChange={setPriceRange} />
+            <EstablishmentFilter
+              restaurants={restaurants}
+              isLoading={isLoadingRestaurants}
+              selectedIds={new Set(restaurantIds)}
+              onToggle={toggleRestaurant}
+            />
+          </CardContent>
+        </Card>
+
+        <section id='menu' className='flex min-w-0 scroll-mt-24 flex-col gap-4'>
+          <CategoryTabs
+            categories={categories}
+            isLoading={isLoadingCategories}
+            selectedId={categoryId}
+            onSelect={setCategoryId}
           />
-        </CardContent>
-      </Card>
 
-      <section className='flex min-w-0 flex-col gap-4'>
-        <CategoryTabs
-          categories={categories}
-          isLoading={isLoadingCategories}
-          selectedId={categoryId}
-          onSelect={setCategoryId}
-        />
-
-        {isPending ? (
-          <div className={DISH_GRID_CLASS_NAME}>
-            {Array.from({ length: INITIAL_SKELETON_COUNT }, (_, index) => (
-              <DishCardSkeleton key={index} />
-            ))}
-          </div>
-        ) : dishes.length === 0 ? (
-          <div className='flex min-h-48 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground'>
-            Блюда не найдены
-          </div>
-        ) : (
-          <div className='flex flex-col gap-4'>
+          {isPending ? (
             <div className={DISH_GRID_CLASS_NAME}>
-              {dishes.map(dish => (
-                <DishCard
-                  key={dish.id}
-                  dish={dish}
-                  restaurantName={restaurantNames.get(dish.restaurantId)}
-                  restaurantImageName={restaurantImages.get(dish.restaurantId)}
-                  categoryName={categoryNames.get(dish.categoryId)}
-                />
+              {Array.from({ length: INITIAL_SKELETON_COUNT }, (_, index) => (
+                <DishCardSkeleton key={index} />
               ))}
             </div>
-            <div ref={sentinelRef} className='h-px' aria-hidden='true' />
-            {isFetchingNextPage && (
+          ) : dishes.length === 0 ? (
+            <div className='flex min-h-64 flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-muted/20 p-8 text-center'>
+              <div className='flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary'>
+                <SearchXIcon className='size-6' />
+              </div>
+              <div className='flex flex-col gap-1'>
+                <p className='font-medium'>Блюда не найдены</p>
+              </div>
+            </div>
+          ) : (
+            <div className='flex flex-col gap-4'>
               <div className={DISH_GRID_CLASS_NAME}>
-                {Array.from({ length: NEXT_SKELETON_COUNT }, (_, index) => (
-                  <DishCardSkeleton key={`next-${index}`} />
+                {dishes.map(dish => (
+                  <DishCard
+                    key={dish.id}
+                    dish={dish}
+                    restaurantName={restaurantNames.get(dish.restaurantId)}
+                    restaurantImageName={restaurantImages.get(dish.restaurantId)}
+                    categoryName={categoryNames.get(dish.categoryId)}
+                  />
                 ))}
               </div>
-            )}
-          </div>
-        )}
-      </section>
+              <div ref={sentinelRef} className='h-px' aria-hidden='true' />
+              {isFetchingNextPage && (
+                <div className={DISH_GRID_CLASS_NAME}>
+                  {Array.from({ length: NEXT_SKELETON_COUNT }, (_, index) => (
+                    <DishCardSkeleton key={`next-${index}`} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 };

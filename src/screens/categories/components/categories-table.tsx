@@ -1,6 +1,12 @@
 'use client';
 
-import { type EntityColumn, EntityTable, PaginationControls, RemoveDialog, UpdateNamedEntityDialog } from '@/features/crud';
+import {
+  type EntityColumn,
+  EntityTable,
+  PaginationControls,
+  RemoveDialog,
+  UpdateNamedEntityDialog,
+} from '@/features/crud';
 import type { Category } from '@/shared/api';
 import { useClampPage, useScreenPagination } from '@/shared/lib/hooks';
 import { useDeleteCategory, useUpdateCategory } from '../hooks/mutations';

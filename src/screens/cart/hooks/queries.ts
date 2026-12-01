@@ -1,6 +1,6 @@
 import { apiEndpoints, type CartItem, httpOptional, queryKeys } from '@/shared/api';
-import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 /**
  * Набор cart item'ов текущего пользователя (с данными блюда и ресторана).

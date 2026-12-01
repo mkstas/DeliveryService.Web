@@ -8,7 +8,7 @@ const notoSans = Noto_Sans({ subsets: ['latin'], variable: '--font-sans' });
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html className={cn('font-sans', 'font-sans', 'font-sans', notoSans.variable)}>
+    <html className={cn('font-sans', 'font-sans', 'font-sans', notoSans.variable, 'scrollbar-none')}>
       <body className='bg-accent'>
         <QueryProvider>
           <TooltipProvider>{children}</TooltipProvider>
