@@ -81,7 +81,12 @@ export const CartSheet = () => {
               title='Войдите для добавления блюд в корзину'
               description='Добавляйте блюда в корзину после входа в аккаунт.'
               action={
-                <Button render={<Link href={ROUTES.LOGIN} />} onClick={() => setOpen(false)} className='gap-2'>
+                <Button
+                  render={<Link href={ROUTES.LOGIN} />}
+                  nativeButton={false}
+                  onClick={() => setOpen(false)}
+                  className='gap-2'
+                >
                   Войти
                   <ArrowRightIcon className='size-4' />
                 </Button>
@@ -93,7 +98,12 @@ export const CartSheet = () => {
               title='Корзина пуста'
               description='Выберите блюда в меню'
               action={
-                <Button variant='outline' render={<Link href={ROUTES.STORE} />} onClick={() => setOpen(false)}>
+                <Button
+                  variant='outline'
+                  render={<Link href={ROUTES.STORE} />}
+                  nativeButton={false}
+                  onClick={() => setOpen(false)}
+                >
                   <SparklesIcon className='size-4' />
                   Перейти в меню
                 </Button>

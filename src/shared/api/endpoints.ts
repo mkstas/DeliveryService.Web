@@ -10,10 +10,12 @@ export const apiEndpoints = {
     all: 'users',
     paged: 'users/page',
     me: 'users/me',
+    meEmailRequest: 'users/me/email/request',
+    meEmailConfirm: 'users/me/email/confirm',
+    mePasswordRequest: 'users/me/password/request',
+    mePasswordConfirm: 'users/me/password/confirm',
     roles: 'users/roles',
     role: (userId: string, roleId: string) => `users/${userId}/roles/${roleId}`,
-    payments: 'users/payments',
-    payment: (paymentId: string) => `users/payments/${paymentId}`,
   },
   roles: {
     all: 'roles',
@@ -79,6 +81,7 @@ export const apiEndpoints = {
     status: (orderId: string) => `orders/${orderId}/status`,
     me: 'orders/me',
     pagedMe: 'orders/me/page',
+    client: 'orders/client',
   },
   static: {
     users: 'static/users',

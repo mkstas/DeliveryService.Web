@@ -9,6 +9,14 @@ export const useOrders = () => {
   });
 };
 
+export const useMyOrders = () => {
+  return useQuery({
+    queryKey: [...queryKeys.orders, 'client'],
+    queryFn: () => httpOptional<Order[]>(apiEndpoints.orders.client),
+    retry: false,
+  });
+};
+
 export const usePagedOrders = (page: number) => {
   return useQuery<PagedResult<Order> | null>({
     queryKey: [...queryKeys.orders, 'paged', page],

@@ -23,11 +23,6 @@ export type UserRole = {
   name: string;
 };
 
-export type Payment = {
-  id: string;
-  cardNumber: string;
-};
-
 export type User = {
   id: string;
   emailAddress: string;
@@ -35,7 +30,6 @@ export type User = {
   imageUrl: string | null;
   restaurantId: string | null;
   roles: UserRole[];
-  payments: Payment[];
 };
 
 export type RestaurantAddress = {
@@ -131,4 +125,6 @@ export type Order = {
   cost: number;
   details: OrderDish[] | null;
   comment: string | null;
+  cardNumber: string | null;
+  createdAt: string;
 };

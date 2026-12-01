@@ -1,14 +1,15 @@
 'use client';
 
-import { type EntityColumn, EntityTable, PaginationControls } from '@/features/crud';
+import type { EntityColumn } from '@/features/crud';
 import { useUsers } from '@/screens/users';
 import type { Order } from '@/shared/api';
-import { useClampPage, useScreenPagination } from '@/shared/lib/hooks';
-import { Badge } from '@/shared/ui';
-import { usePagedOrders } from '../hooks/queries';
-import { orderStatusLabels } from '../statuses';
-import { OrderDetails } from './order-details';
-import { UpdateOrderStatusDialog } from './update-order-status-dialog';
+import { Button } from '@/shared/ui';
+import { useState } from 'react';
+import { ArrowRightIcon } from 'lucide-react';
+import { useOrders } from '../hooks/queries';
+import { getOrderNumber, OrderDetailsDialog } from './order-details-dialog';
+import { OrderStatusSelect } from './order-status-select';
+import { OrdersByStatus } from './orders-by-status';
 
 const costFormatter = new Intl.NumberFormat('ru-RU', {
   minimumFractionDigits: 2,
@@ -16,11 +17,9 @@ const costFormatter = new Intl.NumberFormat('ru-RU', {
 });
 
 export const OrdersTable = () => {
-  const { page, setPage } = useScreenPagination();
-  const { data, isLoading } = usePagedOrders(page);
+  const { data, isLoading } = useOrders();
   const { data: users } = useUsers();
-
-  useClampPage(page, setPage, data?.totalPages ?? 0);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   const getUserLabel = (userId: string) => {
     const user = users?.find(user => user.id === userId);
@@ -30,7 +29,7 @@ export const OrdersTable = () => {
   const columns: EntityColumn<Order>[] = [
     {
       header: 'Заказ',
-      cell: order => <span className='font-mono text-xs'>{order.id.slice(0, 8)}</span>,
+      cell: order => <span className='font-mono text-xs'>{getOrderNumber(order.id)}</span>,
     },
     {
       header: 'Пользователь',
@@ -39,7 +38,7 @@ export const OrdersTable = () => {
     },
     {
       header: 'Статус',
-      cell: order => <Badge variant='secondary'>{orderStatusLabels[order.status] ?? order.status}</Badge>,
+      cell: order => <OrderStatusSelect order={order} />,
     },
     {
       header: 'Адрес',
@@ -50,38 +49,22 @@ export const OrdersTable = () => {
       cell: order => costFormatter.format(order.cost),
     },
     {
-      header: 'Состав',
-      cell: order => <OrderDetails details={order.details} />,
-    },
-    {
-      header: 'Комментарий',
-      className: 'max-w-64',
-      cellClassName: 'max-w-64',
-      cell: order => order.comment ?? '—',
-    },
-    {
       header: 'Действия',
       className: 'text-right',
       cellClassName: 'flex justify-end gap-2',
-      cell: order => <UpdateOrderStatusDialog order={order} />,
+      cell: order => (
+        <Button variant='ghost' size='sm' className='gap-1' onClick={() => setSelectedOrder(order)}>
+          Подробнее
+          <ArrowRightIcon className='size-3.5' />
+        </Button>
+      ),
     },
   ];
 
   return (
     <>
-      <EntityTable
-        items={data?.items ?? []}
-        columns={columns}
-        getRowKey={order => order.id}
-        isLoading={isLoading}
-        emptyMessage='Заказы не найдены'
-      />
-      <PaginationControls
-        page={page}
-        totalPages={data?.totalPages ?? 0}
-        totalCount={data?.totalCount}
-        onPageChange={setPage}
-      />
+      <OrdersByStatus orders={data} isLoading={isLoading} columns={columns} />
+      <OrderDetailsDialog order={selectedOrder} onClose={() => setSelectedOrder(null)} />
     </>
   );
 };

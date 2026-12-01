@@ -5,7 +5,7 @@ import { useDishes, useInfiniteDishes } from '@/screens/dishes';
 import { useRestaurants } from '@/screens/restaurants';
 import type { Dish, DishFilters } from '@/shared/api';
 import { useDebouncedValue, useInfiniteScroll } from '@/shared/lib/hooks';
-import { Button, Card, CardContent, CardHeader, CardTitle, Separator } from '@/shared/ui';
+import { Button, Card, CardContent, CardHeader, CardTitle } from '@/shared/ui';
 import { useCallback, useMemo, useState } from 'react';
 import { SearchXIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { CategoryTabs } from './category-tabs';
@@ -33,7 +33,7 @@ const getPriceBounds = (dishes: Dish[] | null | undefined): [number, number] | n
 };
 
 export const HomeScreen = () => {
-  const { data: allDishes } = useDishes();
+  const { data: allDishes, isLoading: isLoadingDishes } = useDishes();
   const { data: restaurants, isLoading: isLoadingRestaurants } = useRestaurants();
   const { data: categories, isLoading: isLoadingCategories } = useCategories();
 

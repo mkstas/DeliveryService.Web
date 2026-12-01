@@ -13,28 +13,38 @@ import { useCartSummary, useRemoveCartItem } from '@/screens/cart';
 import { ROUTES } from '@/shared/config';
 import { useUserMe } from '@/shared/lib/auth/hooks';
 import {
-  Button,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  DecorBlobs,
   DotGrid,
   FieldGroup,
   GradientText,
   Separator,
   Skeleton,
 } from '@/shared/ui';
-import { ArrowRightIcon, ReceiptTextIcon, ShoppingCartIcon, SparklesIcon, StoreIcon, TruckIcon } from 'lucide-react';
-import Link from 'next/link';
+import { CreditCardIcon, LockIcon, ReceiptTextIcon, StoreIcon, TruckIcon } from 'lucide-react';
 import { notFound, useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { useForm } from '@tanstack/react-form';
 import { useCreateOrder } from '../hooks/mutations';
 
+const CARD_NUMBER_LENGTH = 16;
+const CVV_LENGTH = 3;
+
+const onlyDigits = (value: string) => value.replace(/\D/g, '');
+
 const checkoutFormSchema = z.object({
   address: z.string().trim().min(1, 'Укажите адрес доставки').max(256, 'Максимальная длина 256 символов'),
   comment: z.string().trim().max(1024, 'Максимальная длина 1024 символа'),
+  cardNumber: z
+    .string()
+    .trim()
+    .refine(value => onlyDigits(value).length === CARD_NUMBER_LENGTH, 'Номер карты должен содержать 16 цифр'),
+  cvv: z
+    .string()
+    .trim()
+    .refine(value => onlyDigits(value).length === CVV_LENGTH, `CVV-код состоит из ${CVV_LENGTH} цифр`),
 });
 
 type CheckoutFormSchema = z.infer<typeof checkoutFormSchema>;
@@ -48,15 +58,16 @@ const CheckoutForm = ({ cost, details }: { cost: number; details: { dishId: stri
   const { summary } = useCartSummary();
 
   const form = useForm({
-    defaultValues: { address: '', comment: '' } as CheckoutFormSchema,
+    defaultValues: { address: '', comment: '', cardNumber: '', cvv: '' } as CheckoutFormSchema,
     validators: { onChange: checkoutFormSchema },
     onSubmit: async ({ value }) => {
-      clearServerErrors(form, ['address']);
+      clearServerErrors(form, ['address', 'cardNumber']);
 
       try {
         await createOrder.mutateAsync({
           status: ORDER_INITIAL_STATUS,
           address: value.address.trim(),
+          cardNumber: onlyDigits(value.cardNumber),
           cost,
           details,
           comment: value.comment.trim() || null,
@@ -86,6 +97,37 @@ const CheckoutForm = ({ cost, details }: { cost: number; details: { dishId: stri
           autoComplete='street-address'
           placeholder='Улица, дом, квартира'
         />
+
+        <fieldset className='flex flex-col gap-3 rounded-xl border p-3'>
+          <legend className='flex items-center gap-2 px-1 text-xs font-medium text-muted-foreground'>
+            <CreditCardIcon className='size-3.5 text-primary' />
+            Оплата картой
+          </legend>
+          <TextField
+            form={form}
+            name='cardNumber'
+            label='Номер карты'
+            icon={CreditCardIcon}
+            inputMode='numeric'
+            autoComplete='cc-number'
+            placeholder='0000 0000 0000 0000'
+            maxLength={16}
+          />
+          <div className='grid grid-cols-2 gap-3'>
+            <TextField
+              form={form}
+              name='cvv'
+              label='CVV-код'
+              icon={LockIcon}
+              type='password'
+              inputMode='numeric'
+              autoComplete='cc-csc'
+              placeholder='123'
+              maxLength={CVV_LENGTH}
+            />
+          </div>
+        </fieldset>
+
         <TextareaField form={form} name='comment' label='Комментарий к заказу' maxLength={1024} />
         <SubmitButton form={form} size='lg' className='w-full'>
           Подтвердить заказ

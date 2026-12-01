@@ -3,3 +3,6 @@ export * from './hooks/mutations';
 export * from './statuses';
 export * from './components/orders-table';
 export * from './components/orders-screen';
+export * from './components/order-details-dialog';
+export * from './components/order-status-select';
+export * from './components/orders-by-status';

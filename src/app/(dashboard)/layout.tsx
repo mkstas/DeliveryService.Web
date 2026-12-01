@@ -8,7 +8,7 @@ export default function DashboardLayout({ children }: LayoutProps<'/'>) {
     <RouteGuard rule={dashboardAccessRule} section={ROUTES.DASHBOARD}>
       <SidebarProvider>
         <DashboardSidebar />
-        <SidebarInset>
+        <SidebarInset className='overflow-hidden'>
           <div className='sticky top-0 z-10 flex w-full items-center gap-2 border-b bg-background p-2'>
             <SidebarTrigger />
             <DashboardBreadcrumb />

@@ -14,3 +14,21 @@ export type ResendUserEmailData = {
 export type UploadUserImageData = {
   file: File;
 };
+
+export type RequestEmailChangeData = {
+  newEmailAddress: string;
+};
+
+export type ConfirmEmailChangeData = {
+  newEmailAddress: string;
+  code: string;
+};
+
+export type RequestPasswordChangeData = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+export type ConfirmPasswordChangeData = {
+  code: string;
+};

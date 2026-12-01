@@ -20,7 +20,7 @@ export const AddToCart = ({ dishId, dishName }: AddToCartProps) => {
 
   if (!isLoading && !user) {
     return (
-      <Button render={<Link href={ROUTES.LOGIN} />} size='lg' className='w-full'>
+      <Button render={<Link href={ROUTES.LOGIN} />} nativeButton={false} size='lg' className='w-full'>
         Войти, чтобы заказать
       </Button>
     );

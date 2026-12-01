@@ -3,6 +3,7 @@ import type { Order, OrderDish } from '@/shared/api';
 export type CreateOrderData = {
   status: string;
   address: string;
+  cardNumber: string;
   cost: number;
   details: OrderDish[];
   comment: string | null;

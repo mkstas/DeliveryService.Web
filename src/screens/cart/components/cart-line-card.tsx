@@ -3,7 +3,7 @@
 import { getDishImageUrl } from '@/shared/config';
 import { Button, Card, CardContent } from '@/shared/ui';
 import { cn } from 'cn';
-import { ImageIcon, MinusIcon, PlusIcon, StoreIcon, Trash2Icon } from 'lucide-react';
+import { ImageIcon, MinusIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import Image from 'next/image';
 import { useRemoveCartItem, useUpdateCartItem } from '../hooks/mutations';
 import type { CartLine } from '../hooks/queries';

@@ -1,16 +1,15 @@
 'use client';
 
-import { type EntityColumn, EntityTable, PaginationControls } from '@/features/crud';
-import { ScreenHeader } from '@/screens/dashboard';
+import type { EntityColumn } from '@/features/crud';
 import { OrderDetails } from '@/screens/orders/components/order-details';
-import { UpdateOrderStatusDialog } from '@/screens/orders/components/update-order-status-dialog';
-import { orderStatusLabels } from '@/screens/orders/statuses';
+import { getOrderNumber, OrderDetailsDialog } from '@/screens/orders/components/order-details-dialog';
+import { OrderStatusSelect } from '@/screens/orders/components/order-status-select';
+import { OrdersByStatus } from '@/screens/orders/components/orders-by-status';
 import type { Order } from '@/shared/api';
-import { useClampPage, useScreenPagination } from '@/shared/lib/hooks';
-import { Badge } from '@/shared/ui';
-import { type FC } from 'react';
-import { ClipboardListIcon } from 'lucide-react';
-import { usePagedMyRestaurantOrders } from '../hooks/queries';
+import { Button } from '@/shared/ui';
+import { type FC, useState } from 'react';
+import { ArrowRightIcon } from 'lucide-react';
+import { useMyRestaurantOrders } from '../hooks/queries';
 
 const costFormatter = new Intl.NumberFormat('ru-RU', {
   minimumFractionDigits: 2,
@@ -18,19 +17,17 @@ const costFormatter = new Intl.NumberFormat('ru-RU', {
 });
 
 export const OrdersTable: FC = () => {
-  const { page, setPage } = useScreenPagination();
-  const { data, isLoading } = usePagedMyRestaurantOrders(page);
-
-  useClampPage(page, setPage, data?.totalPages ?? 0);
+  const { data, isLoading } = useMyRestaurantOrders();
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   const columns: EntityColumn<Order>[] = [
     {
       header: 'Заказ',
-      cell: order => <span className='font-mono text-xs'>{order.id.slice(0, 8)}</span>,
+      cell: order => <span className='font-mono text-xs'>{getOrderNumber(order.id)}</span>,
     },
     {
       header: 'Статус',
-      cell: order => <Badge variant='secondary'>{orderStatusLabels[order.status] ?? order.status}</Badge>,
+      cell: order => <OrderStatusSelect order={order} />,
     },
     {
       header: 'Адрес',
@@ -48,27 +45,24 @@ export const OrdersTable: FC = () => {
       header: 'Действия',
       className: 'text-right',
       cellClassName: 'flex justify-end gap-2',
-      cell: order => <UpdateOrderStatusDialog order={order} />,
+      cell: order => (
+        <Button variant='ghost' size='sm' className='gap-1' onClick={() => setSelectedOrder(order)}>
+          Подробнее
+          <ArrowRightIcon className='size-3.5' />
+        </Button>
+      ),
     },
   ];
 
   return (
     <>
-      <ScreenHeader title='Заказы' icon={ClipboardListIcon} />
-      <p className='text-sm text-muted-foreground'>Заказы, содержащие блюда вашего заведения.</p>
-      <EntityTable
-        items={data?.items ?? []}
-        columns={columns}
-        getRowKey={order => order.id}
+      <OrdersByStatus
+        orders={data}
         isLoading={isLoading}
-        emptyMessage='Заказы не найдены'
+        columns={columns}
+        emptyMessage='Заказы вашего заведения не найдены'
       />
-      <PaginationControls
-        page={page}
-        totalPages={data?.totalPages ?? 0}
-        totalCount={data?.totalCount}
-        onPageChange={setPage}
-      />
+      <OrderDetailsDialog order={selectedOrder} onClose={() => setSelectedOrder(null)} />
     </>
   );
 };

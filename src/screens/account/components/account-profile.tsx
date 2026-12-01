@@ -116,7 +116,7 @@ export const AccountProfile: FC = () => {
 
   return (
     <div className='flex flex-col items-center gap-4 text-center'>
-      <Avatar className='size-20 shadow-sm ring-4 ring-muted/60'>
+      <Avatar className='size-20'>
         {user.imageUrl && <AvatarImage src={getUserImageUrl(user.imageUrl)} alt={`Аватар ${user.name}`} />}
         <AvatarFallback>
           <UserIcon className='size-8' />
