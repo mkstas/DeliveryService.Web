@@ -20,7 +20,7 @@ export const EstablishmentFilter = ({ restaurants, isLoading, selectedIds, onTog
         <div className='grid gap-2'>
           {SKELETON_WIDTHS.map(width => (
             <div key={width} className='flex items-start gap-2'>
-              <Skeleton className='mt-0.5 size-4 shrink-0 rounded-[4px]' />
+              <Skeleton className='mt-0.5 size-4 shrink-0 rounded-lg' />
               <Skeleton className={`h-4 ${width}`} />
             </div>
           ))}

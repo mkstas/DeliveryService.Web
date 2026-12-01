@@ -13,7 +13,12 @@ type MobileCategorySelectProps = {
   onSelect: (categoryId?: string) => void;
 };
 
-export const MobileCategorySelect: FC<MobileCategorySelectProps> = ({ categories, isLoading, selectedId, onSelect }) => {
+export const MobileCategorySelect: FC<MobileCategorySelectProps> = ({
+  categories,
+  isLoading,
+  selectedId,
+  onSelect,
+}) => {
   if (isLoading) {
     return <Skeleton className='h-8 w-full rounded-lg' />;
   }

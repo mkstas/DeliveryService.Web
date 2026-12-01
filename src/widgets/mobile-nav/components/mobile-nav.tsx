@@ -2,11 +2,11 @@
 
 import { ROUTES } from '@/shared/config';
 import { useUserMe } from '@/shared/lib/auth/hooks';
+import { type FC, type ReactNode } from 'react';
 import { cn } from 'cn';
 import { HomeIcon, LogInIcon, SearchIcon, ShoppingCartIcon, UserIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { type FC, type ReactNode } from 'react';
 
 const navItemClassName = (isActive: boolean) =>
   cn(
