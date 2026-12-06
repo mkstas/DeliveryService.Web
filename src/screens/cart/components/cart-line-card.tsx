@@ -5,7 +5,12 @@ import { Button, Card, CardContent } from '@/shared/ui';
 import { cn } from 'cn';
 import { ImageIcon, MinusIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import Image from 'next/image';
-import { useRemoveCartItem, useUpdateCartItem } from '../hooks/mutations';
+import {
+  useRemoveAnonymousCartItem,
+  useRemoveCartItem,
+  useUpdateAnonymousCartItem,
+  useUpdateCartItem,
+} from '../hooks/mutations';
 import type { CartLine } from '../hooks/queries';
 
 type CartLineCardProps = {
@@ -15,13 +20,33 @@ type CartLineCardProps = {
 export const CartLineCard = ({ line }: CartLineCardProps) => {
   const updateCartItem = useUpdateCartItem();
   const removeCartItem = useRemoveCartItem();
+  const updateAnonymousCartItem = useUpdateAnonymousCartItem();
+  const removeAnonymousCartItem = useRemoveAnonymousCartItem();
 
   const imageUrl = getDishImageUrl(line.imageUrl);
-  const isBusy = updateCartItem.isPending || removeCartItem.isPending;
+  const isBusy =
+    updateCartItem.isPending ||
+    removeCartItem.isPending ||
+    updateAnonymousCartItem.isPending ||
+    removeAnonymousCartItem.isPending;
+
+  const remove = () => {
+    if (line.isAnonymous) {
+      removeAnonymousCartItem.mutate(line.dishId);
+      return;
+    }
+
+    removeCartItem.mutate(line.id);
+  };
 
   const changeQuantity = (nextQuantity: number) => {
     if (nextQuantity < 1) {
-      removeCartItem.mutate(line.id);
+      remove();
+      return;
+    }
+
+    if (line.isAnonymous) {
+      updateAnonymousCartItem.mutate({ dishId: line.dishId, quantity: nextQuantity });
       return;
     }
 
@@ -94,7 +119,7 @@ export const CartLineCard = ({ line }: CartLineCardProps) => {
               )}
               aria-label={`Удалить «${line.name}» из корзины`}
               disabled={isBusy}
-              onClick={() => removeCartItem.mutate(line.id)}
+              onClick={remove}
             >
               <Trash2Icon />
             </Button>

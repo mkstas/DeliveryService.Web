@@ -1,30 +1,41 @@
 'use client';
 
-import { ROUTES } from '@/shared/config';
+import type { Dish } from '@/shared/api';
 import { useUserMe } from '@/shared/lib/auth/hooks';
 import { Button } from '@/shared/ui';
 import { useState } from 'react';
 import { LoaderCircleIcon, MinusIcon, PlusIcon, ShoppingCartIcon } from 'lucide-react';
-import Link from 'next/link';
-import { useAddCartItem } from '../hooks/mutations';
+import { useAddAnonymousCartItem, useAddCartItem } from '../hooks/mutations';
 
 type AddToCartProps = {
-  dishId: string;
-  dishName: string;
+  dish: Dish;
+  restaurantName?: string;
 };
 
-export const AddToCart = ({ dishId, dishName }: AddToCartProps) => {
+export const AddToCart = ({ dish, restaurantName }: AddToCartProps) => {
   const [quantity, setQuantity] = useState(1);
-  const { data: user, isLoading } = useUserMe();
+  const { data: user, isLoading: isLoadingUser } = useUserMe();
   const addCartItem = useAddCartItem();
+  const addAnonymousCartItem = useAddAnonymousCartItem();
 
-  if (!isLoading && !user) {
-    return (
-      <Button render={<Link href={ROUTES.LOGIN} />} nativeButton={false} size='lg' className='w-full'>
-        Войти, чтобы заказать
-      </Button>
-    );
-  }
+  const isAuthenticated = Boolean(user);
+  const isPending = addCartItem.isPending || addAnonymousCartItem.isPending;
+
+  const addToCart = () => {
+    if (isAuthenticated) {
+      addCartItem.mutate({ dishId: dish.id, quantity });
+      return;
+    }
+
+    addAnonymousCartItem.mutate({
+      dishId: dish.id,
+      quantity,
+      name: dish.name,
+      price: dish.price,
+      imageUrl: dish.imageUrl,
+      restaurantName: restaurantName ?? '',
+    });
+  };
 
   return (
     <div className='flex items-center gap-2'>
@@ -33,7 +44,7 @@ export const AddToCart = ({ dishId, dishName }: AddToCartProps) => {
           type='button'
           variant='ghost'
           size='icon-xs'
-          aria-label={`Уменьшить количество «${dishName}»`}
+          aria-label={`Уменьшить количество «${dish.name}»`}
           disabled={quantity <= 1}
           onClick={() => setQuantity(current => Math.max(1, current - 1))}
         >
@@ -44,20 +55,15 @@ export const AddToCart = ({ dishId, dishName }: AddToCartProps) => {
           type='button'
           variant='ghost'
           size='icon-xs'
-          aria-label={`Увеличить количество «${dishName}»`}
+          aria-label={`Увеличить количество «${dish.name}»`}
           onClick={() => setQuantity(current => current + 1)}
         >
           <PlusIcon />
         </Button>
       </div>
 
-      <Button
-        size='lg'
-        className='flex-1'
-        disabled={addCartItem.isPending}
-        onClick={() => addCartItem.mutate({ dishId, quantity })}
-      >
-        {addCartItem.isPending ? <LoaderCircleIcon className='animate-spin' /> : <ShoppingCartIcon />}В корзину
+      <Button size='lg' className='flex-1' disabled={isLoadingUser || isPending} onClick={addToCart}>
+        {isPending ? <LoaderCircleIcon className='animate-spin' /> : <ShoppingCartIcon />}В корзину
       </Button>
     </div>
   );

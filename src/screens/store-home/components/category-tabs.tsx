@@ -13,11 +13,7 @@ type CategoryTabsProps = {
 
 export const CategoryTabs = ({ categories, isLoading, selectedId, onSelect }: CategoryTabsProps) => {
   return (
-    <div
-      className='sticky top-16 z-10 flex flex-wrap gap-2 rounded-xl border bg-background p-2'
-      role='group'
-      aria-label='Категории блюд'
-    >
+    <div className='flex flex-wrap gap-2 rounded-xl border bg-background p-2' role='group' aria-label='Категории блюд'>
       <Button
         type='button'
         size='sm'

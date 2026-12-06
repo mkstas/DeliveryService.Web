@@ -4,7 +4,7 @@ import { ROUTES } from '@/shared/config';
 import { useUserMe } from '@/shared/lib/auth/hooks';
 import { Button, Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, Skeleton } from '@/shared/ui';
 import { type ReactElement, type ReactNode, useState } from 'react';
-import { ArrowRightIcon, LogInIcon, ShoppingCartIcon, SparklesIcon } from 'lucide-react';
+import { ArrowRightIcon, ShoppingCartIcon, SparklesIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartSummary } from '../hooks/queries';
@@ -50,7 +50,7 @@ export const CartSheet = ({ trigger }: CartSheetProps = {}) => {
 
   const goToCheckout = () => {
     setOpen(false);
-    router.push(ROUTES.CHECKOUT);
+    router.push(isAuthenticated ? ROUTES.CHECKOUT : ROUTES.LOGIN);
   };
 
   return (
@@ -83,7 +83,7 @@ export const CartSheet = ({ trigger }: CartSheetProps = {}) => {
         </SheetHeader>
 
         <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4'>
-          {isLoadingUser || (isAuthenticated && isLoading) ? (
+          {isLoadingUser || isLoading ? (
             Array.from({ length: 2 }, (_, index) => (
               <div key={index} className='flex items-start gap-3 rounded-xl border p-3'>
                 <Skeleton className='size-20 shrink-0 rounded-lg' />
@@ -101,23 +101,6 @@ export const CartSheet = ({ trigger }: CartSheetProps = {}) => {
                 </div>
               </div>
             ))
-          ) : !isAuthenticated ? (
-            <EmptyState
-              icon={<LogInIcon className='size-6' />}
-              title='Войдите для добавления блюд в корзину'
-              description='Добавляйте блюда в корзину после входа в аккаунт.'
-              action={
-                <Button
-                  render={<Link href={ROUTES.LOGIN} />}
-                  nativeButton={false}
-                  onClick={() => setOpen(false)}
-                  className='gap-2'
-                >
-                  Войти
-                  <ArrowRightIcon className='size-4' />
-                </Button>
-              }
-            />
           ) : !hasItems ? (
             <EmptyState
               icon={<ShoppingCartIcon className='size-6' />}

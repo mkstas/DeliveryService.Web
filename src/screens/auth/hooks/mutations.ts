@@ -1,3 +1,4 @@
+import { mergeAnonymousCartIntoServer } from '@/screens/cart/lib/anonymous-cart-storage';
 import { apiEndpoints, http, queryKeys } from '@/shared/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ConfirmData, LoginData, RegisterData, ResendData } from '../types';
@@ -10,7 +11,13 @@ export const useLogin = () => {
 
   return useMutation({
     mutationFn: (data: LoginData) => http<void>(apiEndpoints.auth.login, { method: 'POST', body: data }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.user.me }),
+    onSuccess: async () => {
+      await mergeAnonymousCartIntoServer();
+
+      queryClient.invalidateQueries({ queryKey: queryKeys.user.me });
+      queryClient.invalidateQueries({ queryKey: queryKeys.cartItems });
+      queryClient.invalidateQueries({ queryKey: queryKeys.anonymousCartItems });
+    },
   });
 };
 

@@ -14,4 +14,5 @@ export const queryKeys = {
   dishSpecifications: ['dish_specifications'] as const,
   orders: ['orders'] as const,
   cartItems: ['cart_items'] as const,
+  anonymousCartItems: ['anonymous_cart_items'] as const,
 };

@@ -91,7 +91,7 @@ export const DishModal = ({ dishId, closeBehavior = 'push' }: DishModalProps) =>
 
               <div className='text-2xl font-semibold'>{dish.price.toLocaleString('ru-RU')} руб.</div>
 
-              <AddToCart dishId={dish.id} dishName={dish.name} />
+              <AddToCart dish={dish} restaurantName={restaurantName} />
 
               <div className='flex flex-wrap gap-1.5'>
                 {restaurantName && <Badge variant='secondary'>{restaurantName}</Badge>}

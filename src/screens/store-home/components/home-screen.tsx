@@ -98,7 +98,7 @@ export const HomeScreen = () => {
     <div className='flex flex-col gap-6'>
       <HomeHero />
 
-      <div className='flex items-center gap-2 lg:hidden'>
+      <div className='sticky top-16 z-20 -mx-2 flex items-center gap-2 bg-background/95 px-2 py-2 backdrop-blur lg:hidden'>
         <MobileFilters
           bounds={bounds}
           priceRange={priceRange}
@@ -121,7 +121,7 @@ export const HomeScreen = () => {
       </div>
 
       <div className='grid items-start gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]'>
-        <div className='hidden lg:block'>
+        <div className='hidden self-stretch lg:block'>
           <Card className='sticky top-16 h-fit overflow-hidden'>
             <CardHeader className='border-b'>
               <div className='flex items-center justify-between gap-2'>
@@ -149,7 +149,7 @@ export const HomeScreen = () => {
         </div>
 
         <section id='menu' className='flex min-w-0 scroll-mt-24 flex-col gap-4'>
-          <div className='hidden lg:block'>
+          <div className='sticky top-16 z-10 hidden lg:block'>
             <CategoryTabs
               categories={categories}
               isLoading={isLoadingCategories}

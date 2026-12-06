@@ -1,4 +1,4 @@
-import { buttonVariants, Card, DecorBlobs, DotGrid, Separator } from '@/shared/ui';
+import { buttonVariants, Card, DotGrid, Separator } from '@/shared/ui';
 import { FC, PropsWithChildren } from 'react';
 import { cn } from 'cn';
 import { CheckIcon, SnailIcon, SparklesIcon } from 'lucide-react';
@@ -20,8 +20,7 @@ export const AuthShell: FC<AuthShellProps> = ({ title, description, action, chil
     <div className='container mx-auto px-2 lg:py-16'>
       <Card className='mx-auto w-full max-w-4xl gap-0 overflow-hidden p-0'>
         <div className='grid lg:grid-cols-2'>
-          <aside className='relative hidden overflow-hidden bg-linear-to-r from-primary via-primary to-fuchsia-500 p-8 text-primary-foreground lg:flex lg:flex-col lg:justify-between'>
-            <DecorBlobs className='opacity-40' />
+          <aside className='relative hidden overflow-hidden bg-linear-to-br from-primary via-primary to-fuchsia-500 p-8 text-primary-foreground lg:flex lg:flex-col lg:justify-between'>
             <DotGrid className='text-white/25 opacity-40' />
 
             <div className='relative flex flex-col gap-8'>
